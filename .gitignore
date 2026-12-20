@@ -19,3 +19,15 @@ env/
 Thumbs.db
 .vscode/
 .idea/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+docs/latex/paper.pdf
+docs/latex/overleaf_bundle.zip

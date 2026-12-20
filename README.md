@@ -87,6 +87,18 @@ Any `.nex` file in [`results/`](results/) (such as [`results/eurasian42_grammar.
 
 ---
 
+## Manuscript (ACL / SIGTYP LaTeX)
+
+A submission-ready, double-blind **ACL / SIGTYP** 2-column LaTeX manuscript lives in [`docs/latex/`](docs/latex/):
+
+- [`docs/latex/paper.tex`](docs/latex/paper.tex) — Complete manuscript (`[review]` anonymous mode by default; toggle to `[final]` for camera-ready) with Limitations, Ethics Statement, and Appendices A–C.
+- [`docs/latex/references.bib`](docs/latex/references.bib) — Peer-reviewed BibTeX bibliography.
+- [`docs/latex/acl.sty`](docs/latex/acl.sty) & [`docs/latex/acl_natbib.bst`](docs/latex/acl_natbib.bst) — Official `acl-org/acl-style-files` style files.
+- [`docs/latex/README.md`](docs/latex/README.md) — **Overleaf** upload (`make overleaf-zip`) and local `make pdf` build instructions.
+- [`docs/latex/verify_latex.py`](docs/latex/verify_latex.py) — Offline verifier checking syntax, citations, cross-references, figures, double-blind anonymity, and exact numeric agreement with `results/*.json`.
+
+---
+
 ## Upstream Data & Methodological Citations
 
 - **NorthEuraLex 0.9:** Dellert, J., Daneyko, T., Münch, A., et al. (2020). NorthEuraLex: A wide-coverage lexical database of Northern Eurasia. *Scientific Data*, 7, 297.

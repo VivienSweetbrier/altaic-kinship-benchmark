@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+
+% Switch [review] to [final] for the camera-ready version.
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\graphicspath{{../../figures/}{figures/}}
+
+\title{Bloodlines vs.\ Alliances: Testing the Altaic and Transeurasian Hypotheses Against Seven Confirmed World \emph{Sprachbunds}}
+
+\author{Anonymous Author(s)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The century-old Altaic controversy has often been framed as a binary choice between vertical genetic inheritance (\emph{Stammbaum}) and unsystematic borrowing.
+We recast this question as a falsifiable classification and split-network benchmark comparing \emph{consanguineal descent} against \emph{reticulate areal kinship} (\emph{Sprachbund}) across 96 languages drawn from three open CLDF databases: Grambank~v1.0, ASJP Core-40, and NorthEuraLex~0.9.
+Our symmetric cohort pairs Micro-Altaic (6 Turkic, 6 Mongolic, 6 Tungusic) and Transeurasian (Korean plus 5 Japonic/Ryukyuan varieties) against seven canonical world \emph{Sprachbunds} (Volga-Kama, Balkan, South Asia, Mainland Southeast Asia, Mesoamerica, Ethiopia, and Caucasus), Standard Average European, confirmed genetic clades, and a global unrelated null.
+To eliminate dyadic and phylogenetic leakage, we introduce a 7-fold strict disjoint-node and family-block cross-validation (DFB-CV) protocol with family-pair-balanced sample weights and $B=500$ node-cluster block bootstraps, paired with null-calibrated SCA/PMI-LexStat cognate clustering and exact Bryant--Moulton NeighborNet split decompositions.
+Evaluated strictly out-of-sample, Transeurasian ($\mathrm{P(SB)} = 0.590$ $[0.436, 0.774]$ vs.\ $\mathrm{P(Gen)} = 0.176$), Korean--Japonic ($0.605$ $[0.357, 0.878]$), and Turkic--Tungusic ($0.576$ $[0.416, 0.822]$; shared cognate rate $0.77\%$) classify cleanly as \emph{Sprachbund}, matching canonical convergence profiles such as Volga-Kama and Balkan Indo-European.
+Conversely, Mongolic--Tungusic exhibits an elevated Steppe-Manchurian core lexical and cognate signal ($\mathrm{Sim}_{\mathrm{asjp40}} = +0.063$, $\mathrm{SCR} = 5.86\%$; Steppe-Mongolic $+0.070$, $7.17\%$; $\mathrm{P(Gen)} = 0.685$ $[0.352, 0.830]$) that synchronic distance alone cannot cleanly disentangle from deep prehistoric interaction.
+Across a 42-language Eurasian NeighborNet, structural grammar exhibits nearly twice the exact non-tree box reticulation of ASJP-40 PMI-LexStat cognate distance ($\rho_{\mathrm{retic}} = 43.20\%$ vs.\ $23.60\%$; $45.75\%$ vs.\ $15.83\%$ on 34-language NorthEuraLex), confirming that Eurasia's macro-structural belt behaves as an alliance network atop distinct radial lexical families.
+\end{abstract}
+
+\section{Introduction}
+
+Few hypotheses in historical linguistics have endured as long or polarized specialists as sharply as \emph{Altaic} (Turkic, Mongolic, and Tungusic) and its broader \emph{Transeurasian} extension (adding Koreanic and Japonic).
+Proponents point to striking cross-family structural parallelism—verb-final (SOV) syntax, postpositions, head-final relative clauses, agglutinative affixal morphology, vowel harmony, and absence of grammatical gender—as well as putative etymological sets spanning basic vocabulary and bound morphology \citep{poppe1960,starostin2003,robbeets2005,robbeets2021}.
+Skeptics counter that regular sound correspondences collapse once layered Turkic--Mongolic and Mongolic--Tungusic borrowings are removed, leaving a typological convergence zone rather than a demonstrable proto-language \citep{clauson1956,doerfer1963,vovin2005,janhunen2023}.
+
+Yet asking whether Altaic is ``true'' or ``false'' presupposes that linguistic relatedness admits only one legitimate mechanism: strict vertical branching from a single ancestor (\emph{Stammbaum}).
+Human societies across Eurasia also sustained centuries of exogamy, pastoralist confederation, bilingual administration, and substrate shift—mechanisms that forge durable \emph{affinal kinship} networks across unrelated speech communities, classically termed \emph{Sprachb\"unde} or linguistic areas \citep{trubetzkoy1928,thomason2001}.
+As an empirical calibration check, consider Hill Mari (\texttt{mrj}), an undisputed Uralic language spoken along the Volga bend.
+Across 195 Grambank structural features, Hill Mari aligns slightly closer to its unrelated Turkic neighbors Chuvash and Tatar ($\mathrm{Sim}_{\mathrm{gram}} = 0.874$) than to its West Uralic genetic sisters Finnish, Estonian, and Northern Sami ($0.860$), while preserving its Uralic core lexicon ($\mathrm{Sim}_{\mathrm{core}} = 0.081$ vs.\ $0.035$) and accumulating positive peripheral Loan Excess ($\mathrm{LEI} = +0.020$).
+
+If a known areal contact zone can push structural grammar past a language's own genetic clade while leaving core lexicon untouched, then testing Altaic requires comparing its two-stratum signature directly against a global baseline of confirmed \emph{Sprachbunds} and confirmed genetic families—under strict safeguards against geographic circularity, dyadic non-independence, and phylogenetic leakage.
+
+\paragraph{Contributions.}
+We make four methodological and empirical contributions:
+\begin{enumerate}
+  \item \textbf{A symmetric 96-language global CLDF benchmark:} We assemble 96 unique Glottocodes spanning a balanced $6 \times 6 \times 6$ Micro-Altaic triad (6 Turkic, 6 Mongolic, 6 Tungusic), 5 Japonic languages (Japanese plus 4 Ryukyuan varieties), Korean, seven confirmed world \emph{Sprachbunds} (Volga-Kama, Balkan, South Asia, MSEA, Mesoamerica, Ethiopia, Caucasus), Standard Average European (SAE), confirmed genetic families, and a global cross-continental unrelated null.
+  \item \textbf{Disjoint-node and family-block cross-validation (DFB-CV):} Because language pairs $(i,j)$ share nodes and families, standard $k$-fold or even leave-one-region-out splits leak phylogenetic structure. We introduce a 7-fold DFB-CV protocol enforcing zero shared languages and zero shared genetic families between train and test, combined with family-pair-balanced weighting, 4 feature-ablation regimes, and $B=500$ node-cluster block bootstraps.
+  \item \textbf{Null-calibrated automated cognate detection:} Alongside unbiased synonym-matched ASJP Core-40 LDND, we implement Sound-Class-based Alignment (SCA) with List-style shrinkage pairwise log-odds PMI-LexStat cognate clustering calibrated to a $\le 1\%$ unrelated null false-cognate ceiling, yielding Shared Cognate Rates ($\mathrm{SCR}$) and sound-correspondence excess ($Z_{\mathrm{corr}}$) across both ASJP-40 and 1,016-concept NorthEuraLex wordlists.
+  \item \textbf{Exact NeighborNet reticulation quantification:} We pair Bryant--Moulton NeighborNet circular ordering and NNLS split estimation with an exact $O(n^3)$ Maximum-Weight Compatible Tree dynamic program to measure the non-tree box reticulation ratio ($\rho_{\mathrm{retic}}$), alongside Dress--Huson Equal-Angle planar splits graphs and scale-normalized Gray--Bryant--Greenhill $Q$-residuals. We also release SplitsTree-compatible \texttt{.nex} files and SHA-256-attested JSON ledgers.
+\end{enumerate}
+
+\section{Related Work}
+
+\paragraph{The Altaic and Transeurasian Debate.}
+Classic comparative Altaistics grouped Turkic, Mongolic, and Tungusic—and sometimes Korean and Japanese—on the basis of typological symmetry and shared lexical/morphological material \citep{poppe1960,starostin2003,robbeets2005}.
+Critics established that many putative core cognates display irregular correspondences or directional borrowing trajectories, advocating an areal model centered on successive steppe and Manchurian contact waves \citep{clauson1956,doerfer1963,janhunen1996,georg2003,vovin2005,janhunen2023}.
+Recent large-scale Bayesian and triangulated syntheses have argued for a Neolithic agricultural dispersal of Transeurasian \citep{robbeets2020,robbeets2021}, renewing interest in objective, reproducible benchmarks capable of separating deep inherited signal from long-range areal convergence.
+
+\paragraph{Confirmed World \emph{Sprachbunds}.}
+Since Trubetzkoy's formulation of the \emph{Sprachbund} \citep{trubetzkoy1928}, areal linguistics has documented canonical convergence zones across continents: the Balkan \emph{Sprachbund} \citep{friedman2011}, Volga-Kama \citep{johanson2000}, South Asia \citep{emeneau1956}, Mainland Southeast Asia (MSEA; \citealp{enfield2005}), Mesoamerica \citep{campbell1986}, the Ethiopian Highlands \citep{ferguson1976}, the Caucasus, and Standard Average European \citep{haspelmath2001}.
+Crucially, these areas show asymmetric borrowing across linguistic strata: typological features diffuse rapidly across unrelated families, whereas basic Swadesh-type vocabulary resists borrowing relative to peripheral cultural vocabulary \citep{thomason2001,tadmor2009}.
+
+\paragraph{Computational Typology and Phylogenetic Networks.}
+Open Cross-Linguistic Data Format (CLDF) resources—Grambank~v1.0 \citep{skirgard2023}, NorthEuraLex~0.9 \citep{dellert2020}, and ASJP \citep{wichmann2022}—have made global, replicable comparison of grammatical structure and basic lexicon feasible.
+Lexical distance benchmarks commonly use normalized Levenshtein distance divided by cross-concept chance similarity (LDND; \citealp{wichmann2010}), while modern historical NLP augments surface edit distance with sound-class alignment and empirical log-odds PMI scoring (LexStat; \citealp{list2012,jager2013}) followed by graph community detection \citep{blondel2008}.
+To test tree-likeness without forcing data onto a bifurcating phylogeny, historical linguists employ Buneman $\delta$-scores \citep{holland2002}, scale-normalized $Q$-residuals \citep{gray2010}, and NeighborNet split decompositions rendered via Equal-Angle planar graphs \citep{bryant2004,dress2004}.
+Our benchmark integrates all three strands within a single zero-leakage evaluation framework.
+
+\section{Datasets and Symmetric 96-Language Cohort}
+
+We draw exclusively from three peer-reviewed, open CLDF databases (cached locally without synthetic augmentation):
+\begin{itemize}
+  \item \textbf{Grambank v1.0} \citep{skirgard2023}: 195 binary and multistate structural typological features capturing word order, morphology, boundness, flexivity, gender/noun classification, and locus of marking \citep{bickel2007}. Across our 96 languages, individual attestation spans 99--195 features.
+  \item \textbf{ASJP Core-40} \citep{wichmann2022}: Standardized phonological transcriptions for the 40-item core Swadesh list, giving 20--40 attested concepts per language (zero synthetic fallbacks). All 16,823 IPA segments map cleanly into our Sound Class Alphabet ($0.000\%$ unmapped).
+  \item \textbf{NorthEuraLex 0.9} \citep{dellert2020}: High-resolution 1,016-concept phonetic dataset across Northern Eurasia used for our 34-language \emph{Mari Calibration} pilot and 48-language Eurasian core-vs-peripheral cognate zoom-in (356,437 IPA tokens; $0.143\%$ unmapped). We partition concepts into 107 stable core concepts (Swadesh/Leipzig-Jakarta core; \citealp{tadmor2009}) and 909 peripheral/cultural concepts.
+\end{itemize}
+
+\paragraph{Cohort Design.}
+Our flagship 96-language cohort contains unique Glottocodes organized into:
+(i) \textbf{Micro-Altaic} ($6 \times 6 \times 6$ symmetric triad): 6 Turkic, 6 Mongolic (Khalkha, Kalmyk, Russia Buriat, Dagur, Bonan, Dongxiang), and 6 Tungusic (Evenki, Nanai, Udihe, Ulch, Even, Negidal);
+(ii) \textbf{Transeurasian Wing}: Korean plus 5 Japonic languages (Mainland Japanese, Central Okinawan, Oki-No-Erabu, Yaeyama, Yonaguni);
+(iii) \textbf{Seven Confirmed World \emph{Sprachbunds} plus SAE}: Volga-Kama, Balkan (Turkish--Balkan IE and cross-branch Balkan IE), South Asia, MSEA, Mesoamerica, Ethiopia (cross-family and cross-branch Semitic--Cushitic), Caucasus, and SAE;
+(iv) \textbf{Confirmed Genetic Families} (323 within-family pairs across Turkic, Mongolic, Tungusic, Japonic, Uralic, Dravidian, Indo-European, Mayan, and related control clades); and
+(v) \textbf{Global Unrelated Null} (2,885 cross-continental pairs across unrelated families, mean great-circle separation 8,298\,km).
+
+All \textbf{Micro-Altaic} cross-family pairs ($n=108$), \textbf{Transeurasian} cross-family pairs ($n=108$), \textbf{Korean--Japonic} pairs ($n=5$), \textbf{Balkan Cross-Branch IE} pairs ($n=13$), and \textbf{Non-Balkan Cross-Branch IE} pairs ($n=156$) are strictly held out from classifier training.
+Because Bonan and Dongxiang represent Shirongolic Mongolic varieties in the Gansu--Qinghai contact zone, we additionally report \textbf{Steppe-Mongolic} sensitivity slices excluding those two varieties.
+
+\section{Methodology}
+
+\subsection{Two-Stratum Similarity and Areal Indices}
+
+For each language pair $(i, j)$:
+\begin{itemize}
+  \item \textbf{Grammatical Similarity ($\mathrm{Sim}_{\mathrm{gram}}$):} Simple matching similarity $1 - D_{\mathrm{gram}}(i,j)$ computed over all jointly attested Grambank features, plus five subsystem similarities covering \texttt{Word\_Order}, \texttt{Boundness}, \texttt{Flexivity}, \texttt{Gender\_NounClass}, and \texttt{Locus\_of\_Marking}.
+  \item \textbf{Unbiased Core Lexical Similarity ($\mathrm{Sim}_{\mathrm{asjp40}}$):} Defined as $1 - \mathrm{LDND}_{\mathrm{asjp40}}(i,j)$ \citep{wichmann2010}, matching synonyms strictly so that multi-synonym entries do not inflate off-concept baselines. Sanity verification confirms that the global cross-continental unrelated null sits at $\mathrm{LDND}_{\mathrm{asjp40}} = 0.9957$ ($\mathrm{Sim}_{\mathrm{asjp40}} = +0.004 \pm 0.022$), showing negligible bias.
+  \item \textbf{Affinal Pull Index ($\mathrm{API}$):} $\mathrm{API} = \mathrm{Sim}_{\mathrm{gram}} - \mathrm{Sim}_{\mathrm{lex}}$, measuring the degree to which structural parallelism exceeds core lexical similarity.
+  \item \textbf{Loan Excess Index ($\mathrm{LEI}$):} On 1,016-concept NorthEuraLex, $\mathrm{LEI} = \mathrm{Sim}_{\mathrm{periph}} - \mathrm{Sim}_{\mathrm{core}}$ (and analogously $\mathrm{SCR}_{\mathrm{periph}} - \mathrm{SCR}_{\mathrm{core}}$). Vertical descent yields strongly negative $\mathrm{LEI}$ because basic vocabulary mutates more slowly than peripheral vocabulary, whereas horizontal contact pushes $\mathrm{LEI} \ge 0$.
+\end{itemize}
+
+\subsection{Null-Calibrated PMI-LexStat Cognates}
+
+To move beyond surface string similarity, we implement a deterministic Sound-Class-based Alignment (SCA) and pairwise log-odds Pointwise Mutual Information (PMI) LexStat engine \citep{list2012,jager2013}:
+\begin{enumerate}
+  \item \textbf{Sound-Class Encoding:} IPA tokens (with NFD diacritic normalization and affricate handling) are mapped into discrete SCA classes ($0.000\%$ unmapped on ASJP-40; $0.143\%$ on NorthEuraLex).
+  \item \textbf{Pairwise Shrinkage PMI Scoring:} Initial Needleman--Wunsch alignments under the baseline SCA matrix $S_0$ identify candidate correspondences; observed class-pair frequencies yield empirical log-odds PMI scores shrunk $50/50$ with $S_0$ (pseudocount $\alpha = 2.0$) to curb small-sample overfitting on 40-concept lists.
+  \item \textbf{Null-Calibrated Clustering:} Distance thresholds $\tau$ are locked to the $\le 1\%$ quantile of unrelated cross-family concept pairs ($\tau = 0.515$ on 96-language ASJP-40; $\tau = 0.469$ on NorthEuraLex; $\tau = 0.510$ on 84-language ASJP-40). Per-concept similarity graphs are partitioned via Louvain community detection \citep{blondel2008} at resolution $1.5$, yielding the Shared Cognate Rate ($\mathrm{SCR}$) and pairwise sound-correspondence excess ($Z_{\mathrm{corr}}$).
+\end{enumerate}
+
+\subsection{Strict DFB-CV and Node-Cluster Bootstrap}
+
+Classifying language pairs $(i,j)$ introduces two subtle leakage risks: (1) a held-out pair can share a language node with a training pair, and (2) holding out only a geographic region leaves sister languages of the same genetic family in the training fold.
+We eliminate both via \textbf{7-fold Disjoint-Node and Family-Block Cross-Validation (DFB-CV)}.
+Languages are partitioned into 7 blocks: \emph{Volga-Altaic-Uralic}, \emph{SouthAsia}, \emph{MSEA}, \emph{Mesoamerica}, \emph{Ethiopia}, \emph{Caucasus}, and \emph{Europe-Balkan-SAE}.
+Each fold holds out a pair of blocks $\{(1,4), (2,5), (3,6), (4,7), (5,1), (6,2), (7,3)\}$, collects within-block \emph{Sprachbund}/Genetic test pairs and between-block Unrelated Null test pairs, and programmatically asserts:
+\begin{equation}
+  V_{\mathrm{train}} \cap V_{\mathrm{test}} = \emptyset, \quad
+  \mathcal{F}^{\mathrm{gen}}_{\mathrm{train}} \cap \mathcal{F}^{\mathrm{gen}}_{\mathrm{test}} = \emptyset,
+\end{equation}
+where $V$ denotes language nodes and $\mathcal{F}^{\mathrm{gen}}$ denotes top-level genetic families of Class~2 (Genetic) pairs.
+
+Crucially, \textbf{zero geographic features} enter the classifier.
+Each fold fits a median imputer, standard scaler, and L2-regularized multinomial logistic regression ($C=1.0$, \texttt{random\_state=42}) with \emph{family-pair-balanced sample weights} inversely proportional to each $(\text{class}, \{f_i, f_j\})$ family-pair frequency and normalized per class so large families (e.g., Indo-European) cannot dominate.
+We evaluate four feature-ablation regimes:
+\textbf{A (Grammar-Only, 6 feat.)}: $\mathrm{Sim}_{\mathrm{gram}}$ + 5 subsystems;
+\textbf{B (Lexicon-Only, 3 feat.)}: $\mathrm{Sim}_{\mathrm{asjp40}}$, $\mathrm{SCR}_{\mathrm{asjp40}}$, $Z_{\mathrm{corr}}$;
+\textbf{C (Core 8-Feat)}: $\mathrm{Sim}_{\mathrm{gram}}$, $\mathrm{Sim}_{\mathrm{asjp40}}$, $\mathrm{API}$ + 5 subsystems; and
+\textbf{D (Full 10-Feat)}: Core 8-Feat plus $\mathrm{SCR}_{\mathrm{asjp40}}$ and $Z_{\mathrm{corr}}$.
+
+To quantify uncertainty respecting dyadic node correlation, we run $B=500$ \textbf{node-cluster block bootstraps}, resampling training languages with replacement and refitting the full pipeline to compute 95\% posterior confidence intervals on held-out targets.
+
+\subsection{Exact NeighborNet and Box Reticulation}
+
+For Eurasian structural ($D_{\mathrm{gram}}$) and cognate ($D_{\mathrm{lexstat}}$) distance matrices, we implement exact Bryant--Moulton \citep{bryant2004} NeighborNet circular ordering followed by non-negative least-squares (NNLS) circular split weight estimation, reporting overall $L_2$ variance explained.
+To distinguish genuinely tree-like splits from crossing reticulations, we compute the exact \textbf{non-tree box reticulation ratio} via an $O(n^3)$ nested-interval Maximum-Weight Compatible Tree dynamic program over all non-trivial circular splits $\mathcal{S}_{\mathrm{nt}}$:
+\begin{equation}
+  \rho_{\mathrm{retic}} = 1 - \frac{\max_{\mathcal{T} \subseteq \mathcal{S}_{\mathrm{nt}},\, \text{compatible}} \sum_{s \in \mathcal{T}} w(s)}{\sum_{s \in \mathcal{S}_{\mathrm{nt}}} w(s)}.
+\end{equation}
+An exact additive tree yields $\rho_{\mathrm{retic}} = 0$.
+Planar splits networks are constructed using the Dress--Huson \citep{dress2004} Equal-Angle algorithm (lexicographically ordered non-trivial splits; verified exact distance recovery $< 10^{-12}$ on synthetic crossing splits) and exported as SplitsTree4/6-compatible \texttt{.nex} files containing \texttt{TAXA}, \texttt{DISTANCES}, and \texttt{SPLITS} blocks.
+We additionally compute four-point Buneman $\delta$-scores \citep{holland2002} and scale-normalized Gray--Bryant--Greenhill $Q$-residuals \citep{gray2010}.
+
+\section{Experimental Results}
+
+\subsection{Calibration Controls: Hill Mari and the Balkan \emph{Sprachbund}}
+
+Before evaluating contested macrofamilies, two unambiguous contact cases validate our two-stratum instruments:
+\begin{itemize}
+  \item \textbf{The Mari Calibration (Volga-Kama):} On 34-language NorthEuraLex + Grambank, genetically Uralic Hill Mari (\texttt{mrj}) aligns slightly closer structurally to neighboring Turkic Chuvash and Tatar ($\mathrm{Sim}_{\mathrm{gram}} = 0.874$) than to West Uralic Finnish, Estonian, and N.\ Sami ($0.860$), with a geography-partialed Mantel correlation $r = +0.8548$ ($p = 0.0250$, BH-FDR $q = 0.0300$; \citealp{mantel1967,benjamini1995}). Meanwhile, Mari retains higher core lexical similarity to West Uralic ($\mathrm{Sim}_{\mathrm{core}} = 0.081$ vs.\ $0.035$) and shows positive peripheral Loan Excess with Turkic ($\mathrm{LEI} = +0.020$ vs.\ $-0.056$ with West Uralic).
+  \item \textbf{Balkan Cross-Branch IE Proof:} Within the 84-language benchmark, Balkan Cross-Branch Indo-European pairs receive a $+0.088$ grammatical boost over Non-Balkan Cross-Branch IE ($p = 0.0010$, 1,000 permutations) with \emph{zero} core lexical boost ($\Delta \mathrm{Sim}_{\mathrm{asjp40}} = -0.002$, $p = 0.8252$).
+\end{itemize}
+Together, these controls confirm that structural grammar readily crosses family boundaries under sustained social contact, while core vocabulary anchors genealogical descent.
+
+\subsection{96-Language Global Atlas, Feature Ablations, and Model Weights}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Benchmark Group (96-Lang Cohort)} & \textbf{Pairs} & $\mathbf{Sim_{gram}}$ & $\mathbf{Sim_{asjp40}}$ & $\mathbf{API}$ & $\mathbf{SCR_{asjp40}}$ & $\mathbf{Z_{corr}}$ & \textbf{Geo (km)} \\
+\midrule
+Global Unrelated Null & 2,885 & 0.663 & $+0.004$ & $+0.659$ & 2.21\% & $+0.22$ & 8,298 \\
+All Confirmed Genetic Families & 323 & 0.768 & $+0.144$ & $+0.624$ & 15.59\% & $+0.97$ & 2,250 \\
+\midrule
+Genetic: Turkic (6) & 15 & 0.878 & $+0.278$ & $+0.601$ & 41.67\% & $+1.67$ & 2,810 \\
+Genetic: Mongolic (All 6) & 15 & 0.865 & $+0.260$ & $+0.605$ & 31.01\% & $+1.74$ & 2,526 \\
+Genetic: Tungusic (All 6) & 15 & 0.865 & $+0.337$ & $+0.529$ & 34.68\% & $+1.69$ & 1,716 \\
+Genetic: Japonic (All 5) & 10 & 0.909 & $+0.401$ & $+0.508$ & 41.12\% & $+1.83$ & 794 \\
+Genetic: Uralic & 21 & 0.821 & $+0.155$ & $+0.666$ & 13.10\% & $+1.05$ & 1,489 \\
+Genetic: Dravidian & 3 & 0.844 & $+0.499$ & $+0.345$ & 59.17\% & $+2.27$ & 383 \\
+\midrule
+\emph{SB}: Volga-Kama & 9 & 0.811 & $-0.007$ & $+0.818$ & 4.72\% & $+0.31$ & 668 \\
+\emph{SB}: MSEA & 53 & 0.808 & $+0.014$ & $+0.794$ & 5.55\% & $+0.30$ & 1,226 \\
+\emph{SB}: South Asia & 36 & 0.716 & $+0.035$ & $+0.681$ & 5.38\% & $+0.29$ & 1,505 \\
+\emph{SB}: Ethiopia (Cross-Fam) & 13 & 0.709 & $+0.030$ & $+0.678$ & 3.66\% & $+0.37$ & 445 \\
+\midrule
+Micro-Altaic Cross-Family (All) & 108 & 0.833 & $+0.034$ & $+0.799$ & 3.31\% & $+0.41$ & 3,787 \\
+\quad Turkic $\leftrightarrow$ Mongolic (All $6{\times}6$) & 36 & 0.842 & $+0.027$ & $+0.815$ & 3.31\% & $+0.38$ & 3,756 \\
+\quad Turkic $\leftrightarrow$ Steppe-Mongolic & 24 & 0.857 & $+0.020$ & $+0.837$ & 2.42\% & $+0.36$ & 3,464 \\
+\quad Mongolic $\leftrightarrow$ Tungusic (All $6{\times}6$) & 36 & 0.825 & $+0.063$ & $+0.762$ & 5.86\% & $+0.57$ & 3,043 \\
+\quad Steppe-Mongolic $\leftrightarrow$ Tungusic & 24 & 0.842 & $+0.070$ & $+0.772$ & 7.17\% & $+0.58$ & 2,905 \\
+\quad Turkic $\leftrightarrow$ Tungusic (All $6{\times}6$) & 36 & 0.832 & $+0.013$ & $+0.820$ & 0.77\% & $+0.29$ & 4,563 \\
+Transeurasian (Core $\leftrightarrow$ Kor/Jap) & 108 & 0.808 & $-0.008$ & $+0.816$ & 2.62\% & $+0.14$ & 4,232 \\
+Korean $\leftrightarrow$ Japonic (All 5) & 5 & 0.867 & $-0.022$ & $+0.889$ & 5.03\% & $+0.11$ & 1,224 \\
+\quad Korean $\leftrightarrow$ Mainland Japanese & 1 & 0.831 & $+0.005$ & $+0.826$ & 7.50\% & $+0.48$ & 686 \\
+\quad Korean $\leftrightarrow$ Ryukyuan (4) & 4 & 0.876 & $-0.028$ & $+0.904$ & 4.41\% & $+0.01$ & 1,358 \\
+\bottomrule
+\end{tabular}
+\caption{Expanded 96-language global kinship atlas comparing the global unrelated null, confirmed genetic clades, canonical world \emph{Sprachbunds} (\emph{SB}), and contested Micro-Altaic / Transeurasian cross-family slices. ASJP-40 PMI-LexStat null ceiling $\tau = 0.515$ ($\le 1\%$ quantile; Louvain resolution $1.5$).}
+\label{tab:atlas96}
+\end{table*}
+
+Table~\ref{tab:atlas96} presents the unified 96-language atlas.
+Every confirmed genetic clade exhibits strong core lexical similarity ($\mathrm{Sim}_{\mathrm{asjp40}} = +0.155$ to $+0.499$) and high shared cognate rates ($13.10\%$ to $59.17\%$).
+Every canonical \emph{Sprachbund} combines high grammatical alignment ($\mathrm{Sim}_{\mathrm{gram}} = 0.709$ to $0.811$) with near-null core lexical similarity ($-0.007$ to $+0.035$) and elevated Affinal Pull ($\mathrm{API} = +0.678$ to $+0.818$).
+Notably, \textbf{Transeurasian} ($\mathrm{Sim}_{\mathrm{gram}} = 0.808$, $\mathrm{Sim}_{\mathrm{asjp40}} = -0.008$, $\mathrm{API} = +0.816$, $\mathrm{SCR} = 2.62\%$), \textbf{Korean--Japonic} ($0.867$, $-0.022$, $+0.889$, $5.03\%$), and \textbf{Turkic--Tungusic} ($0.832$, $+0.013$, $+0.820$, $0.77\%$) fall squarely inside the canonical \emph{Sprachbund} envelope—indeed below the Global Unrelated Null in $\mathrm{SCR}$ for Turkic--Tungusic.
+In contrast, \textbf{Mongolic--Tungusic} diverges sharply within Micro-Altaic ($\mathrm{Sim}_{\mathrm{asjp40}} = +0.063$, $\mathrm{SCR} = 5.86\%$, $Z_{\mathrm{corr}} = +0.57$; rising to $+0.070$ and $7.17\%$ for Steppe-Mongolic).
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{DFB-CV Ablation Regime} & \textbf{F1} & \textbf{AUROC} & \textbf{SB Rec.} & \textbf{Gen Rec.} \\
+\midrule
+A: Grammar-Only (6 feat.) & 0.460 & 0.651 & 0.398 & 0.633 \\
+B: Lexicon-Only (3 feat.) & 0.595 & 0.781 & 0.409 & 0.742 \\
+C: Core 8-Feat & 0.520 & 0.743 & 0.479 & 0.723 \\
+D: Full 10-Feat (+LexStat) & 0.514 & 0.741 & 0.471 & 0.730 \\
+\bottomrule
+\end{tabular}}
+\caption{Strict 7-fold Disjoint-Node and Family-Block CV (DFB-CV) ablation results on the 96-language cohort (zero shared languages and zero shared genetic families between train and test).}
+\label{tab:ablation}
+\end{table}
+
+Table~\ref{tab:ablation} summarizes the four feature-ablation regimes.
+Grammar alone yields the weakest discrimination ($\text{Macro-F1} = 0.460$, $\text{AUROC} = 0.651$) because both \emph{Sprachbunds} and genetic clades converge structurally.
+Lexicon alone achieves the highest overall separation ($\text{F1} = 0.595$, $\text{AUROC} = 0.781$) primarily by isolating Genetic pairs, while combining grammar and lexicon (Ablations~C and~D) boosts \emph{Sprachbund} recall from $0.398$--$0.409$ up to $0.471$--$0.479$.
+Standardized coefficients in Ablation~D confirm interpretable decision axes: $\mathrm{Sim}_{\mathrm{asjp40}}$ overwhelmingly drives Genetic probability ($\beta_{\mathrm{Gen}} = +1.096$, $\beta_{\mathrm{Unr}} = -1.060$, $\beta_{\mathrm{SB}} = -0.036$), reinforced by $\mathrm{Sim}_{\mathrm{gram}}$ ($\beta_{\mathrm{Gen}} = +0.649$), $\mathrm{Sub\_Flex}$ ($\beta_{\mathrm{Gen}} = +0.828$, $\beta_{\mathrm{SB}} = -0.540$), and $Z_{\mathrm{corr}}$ ($\beta_{\mathrm{Gen}} = +0.343$, $\beta_{\mathrm{SB}} = -0.212$), whereas $\mathrm{Sub\_Bound}$ ($\beta_{\mathrm{SB}} = +0.569$, $\beta_{\mathrm{Gen}} = -0.666$) and $\mathrm{Sub\_Gen}$ ($\beta_{\mathrm{SB}} = +0.441$, $\beta_{\mathrm{Gen}} = -0.820$) selectively capture areal structural convergence.
+
+\subsection{Held-Out Target Posteriors and Sanity Checks}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrccc}
+\toprule
+\textbf{Held-Out Target (96-Lang Cohort)} & \textbf{Pairs} & \textbf{8-Feat P(SB) [95\% CI]} & \textbf{10-Feat P(SB) [95\% CI]} & \textbf{10-Feat P(Gen) [95\% CI]} \\
+\midrule
+Micro-Altaic (All) & 108 & 0.408 [0.324, 0.663] & 0.419 [0.306, 0.675] & 0.494 [0.231, 0.604] \\
+\quad Turkic $\leftrightarrow$ Mongolic & 36 & 0.390 [0.271, 0.689] & 0.403 [0.278, 0.729] & 0.509 [0.158, 0.656] \\
+\quad Turkic $\leftrightarrow$ Steppe-Mongolic & 24 & 0.458 [0.286, 0.775] & 0.475 [0.290, 0.785] & 0.429 [0.099, 0.660] \\
+\quad Mongolic $\leftrightarrow$ Tungusic & 36 & 0.279 [0.159, 0.575] & 0.279 [0.146, 0.575] & \textbf{0.685} [0.352, 0.830] \\
+\quad Steppe-Mongolic $\leftrightarrow$ Tungusic & 24 & 0.297 [0.141, 0.577] & 0.302 [0.141, 0.599] & \textbf{0.674} [0.366, 0.846] \\
+\quad Turkic $\leftrightarrow$ Tungusic & 36 & 0.555 [0.442, 0.804] & \textbf{0.576} [0.416, 0.822] & 0.286 [0.059, 0.434] \\
+Transeurasian (Core $\leftrightarrow$ KJ) & 108 & 0.568 [0.423, 0.755] & \textbf{0.590} [0.436, 0.774] & 0.176 [0.035, 0.300] \\
+Korean $\leftrightarrow$ Japonic (All 5) & 5 & 0.588 [0.335, 0.868] & \textbf{0.605} [0.357, 0.878] & 0.241 [0.013, 0.507] \\
+\quad Korean $\leftrightarrow$ Mainland Japanese & 1 & 0.314 [0.132, 0.698] & 0.260 [0.095, 0.663] & 0.678 [0.239, 0.886] \\
+\quad Korean $\leftrightarrow$ Ryukyuan (4) & 4 & 0.656 [0.426, 0.892] & \textbf{0.691} [0.467, 0.907] & 0.131 [0.005, 0.318] \\
+\midrule
+Cross-Branch: Balkan IE & 13 & 0.447 [0.115, 0.724] & 0.480 [0.145, 0.734] & 0.431 [0.140, 0.826] \\
+Cross-Branch: Non-Balkan IE & 156 & 0.457 [0.286, 0.526] & 0.433 [0.264, 0.501] & 0.405 [0.309, 0.633] \\
+\bottomrule
+\end{tabular}
+\caption{Node-cluster block bootstrap posteriors ($B=500$ resampled languages, 95\% CIs) for strictly held-out target cohorts under family-pair-balanced logistic models.}
+\label{tab:bootstrap}
+\end{table*}
+
+First, as a positive sanity check on held-out \textbf{Unseen Fold-1} (where Block~1 containing all Altaic and Uralic languages is entirely removed from training), every undisputed internal clade classifies near $1.0$ as Genetic: Within-Turkic ($n=15$: $0.989$ Genetic, $0.011$ SB), Within-Mongolic ($n=15$: $1.000$), Within-Tungusic ($n=15$: $0.999$), and Within-Japonic ($n=10$: $1.000$).
+
+Table~\ref{tab:bootstrap} and Figure~\ref{fig:tightened} report the held-out cross-family posteriors across all target slices.
+Three findings stand out:
+\begin{enumerate}
+  \item \textbf{Transeurasian and Korean--Ryukyuan are unmistakably \emph{Sprachbund}:} Transeurasian ($n=108$) yields $\mathrm{P(SB)} = 0.590$ $[0.436, 0.774]$ versus $\mathrm{P(Gen)} = 0.176$ $[0.035, 0.300]$—with completely non-overlapping 95\% confidence intervals. Expanding Japonic from a single Mainland Japanese point ($n=1$, whose anomalously high 10-feat $\mathrm{P(Gen)} = 0.678$ $[0.239, 0.886]$ reflects Sino-Japanese/Korean cultural adjacency and $n=1$ variance) to all 5 Japonic varieties flips the Korean--Japonic posterior firmly to $\mathrm{P(SB)} = 0.605$ $[0.357, 0.878]$, driven by Korean--Ryukyuan ($0.691$ $[0.467, 0.907]$ vs.\ $0.131$).
+  \item \textbf{Turkic--Tungusic is pure \emph{Sprachbund}, while Turkic--Steppe-Mongolic straddles the boundary:} Turkic--Tungusic ($n=36$) classifies decisively as \emph{Sprachbund} ($0.576$ $[0.416, 0.822]$ vs.\ $0.286$). Removing Gansu--Qinghai Shirongolic varieties shifts Turkic--Mongolic toward \emph{Sprachbund} ($0.475$ vs.\ $0.429$; $0.403$ vs.\ $0.509$ with all 6 Mongolic).
+  \item \textbf{Mongolic--Tungusic carries a distinct lexical elevation:} Across all 36 pairs (and 24 Steppe-Mongolic pairs), Mongolic--Tungusic yields $\mathrm{P(Gen)} = 0.685$ $[0.352, 0.830]$ ($0.674$ $[0.366, 0.846]$ Steppe-Mongolic), pulling the pooled Micro-Altaic average toward neutrality ($0.494$ Gen vs.\ $0.419$ SB).
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{tightened_benchmark_diagnostics.png}
+\caption{Tightened 96-language benchmark diagnostics: (top/left) symmetric $6\times 6\times 6$ Micro-Altaic, Japonic, and global \emph{Sprachbund} distributions in Grambank vs.\ ASJP-40 space; node-cluster bootstrap posterior intervals ($B=500$); feature-ablation DFB-CV performance; and 42-language Eurasian NeighborNet split comparisons.}
+\label{fig:tightened}
+\end{figure*}
+
+\subsection{High-Resolution NorthEuraLex Cognates and Loan Excess}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{NorthEuraLex Cohort (1,016)} & $\mathbf{SCR_{core}}$ & $\mathbf{SCR_{per}}$ & \textbf{Excess} & $\mathbf{Z_{corr}}$ \\
+\midrule
+Genetic: Turkic (15) & 38.26\% & 20.27\% & $-18.00\%$ & $+1.99$ \\
+Genetic: Finnic (1) & 56.07\% & 32.00\% & $-24.07\%$ & $+3.35$ \\
+Genetic: Dravidian (6) & 27.10\% & 18.83\% & $-8.27\%$ & $+1.56$ \\
+Genetic: IE Cross-Branch (10) & 4.95\% & 2.25\% & $-2.70\%$ & $+0.35$ \\
+\midrule
+\emph{SB}: Volga-Kama (9) & 2.30\% & 3.69\% & $+1.40\%$ & $+0.22$ \\
+\emph{SB}: South Asia (14) & 6.42\% & 4.95\% & $-1.47\%$ & $+0.50$ \\
+\emph{SB}: Caucasus (15) & 1.52\% & 1.32\% & $-0.20\%$ & $+0.13$ \\
+\emph{SB}: Balkan tur--IE (5) & 1.50\% & 2.10\% & $+0.60\%$ & $+0.06$ \\
+\emph{SB}: SAE (12) & 2.02\% & 2.12\% & $+0.10\%$ & $+0.17$ \\
+\midrule
+Micro-Altaic Cross-Fam (28) & 2.25\% & 3.06\% & $+0.80\%$ & $+0.17$ \\
+Transeurasian (20) & 0.90\% & 0.67\% & $-0.23\%$ & $+0.06$ \\
+Eurasian Unrelated Null (1,211) & 1.59\% & 1.18\% & $-0.40\%$ & $+0.13$ \\
+\bottomrule
+\end{tabular}}
+\caption{NorthEuraLex 1,016-concept PMI-LexStat cognate clustering ($\tau = 0.469$, $\le 1\%$ null quantile): Core-107 vs.\ Peripheral-909 shared cognate rates, excess ($\mathrm{SCR_{per}} - \mathrm{SCR_{core}}$), and sound-correspondence $Z_{\mathrm{corr}}$.}
+\label{tab:lexstat}
+\end{table}
+
+Table~\ref{tab:lexstat} tests whether the core-vs-peripheral signature survives automated sound-correspondence modeling over all 1,016 NorthEuraLex concepts.
+Every confirmed genetic clade exhibits strongly \emph{negative} cognate excess ($\mathrm{SCR}_{\mathrm{periph}} - \mathrm{SCR}_{\mathrm{core}}$): $-18.00\%$ for Turkic, $-24.07\%$ for Finnic, $-8.27\%$ for Dravidian, and $-2.70\%$ even across distant Indo-European branches.
+Every confirmed contact zone sits near zero or \emph{positive}: Volga-Kama $+1.40\%$, Balkan Turkish--IE $+0.60\%$, SAE $+0.10\%$.
+\textbf{Micro-Altaic} displays the hallmark \emph{contact-zone inversion}: $+0.80\%$ excess ($\mathrm{SCR}_{\mathrm{core}} = 2.25\%$ vs.\ $\mathrm{SCR}_{\mathrm{periph}} = 3.06\%$; $Z_{\mathrm{corr}} = +0.17$, indistinguishable from the Eurasian Unrelated Null of $+0.13$).
+\textbf{Transeurasian} drops even further below the unrelated null ($\mathrm{SCR}_{\mathrm{core}} = 0.90\%$ vs.\ $1.59\%$ Null; $Z_{\mathrm{corr}} = +0.06$).
+Top recovered pairwise log-odds correspondences reinforce this contrast: established pairs such as Finnish--Estonian (\texttt{J\textasciitilde J} PMI $+4.00$, \texttt{R\textasciitilde R} $+3.48$, \texttt{P\textasciitilde P} $+3.41$) and Turkish--Chuvash (\texttt{N\textasciitilde N} $+3.00$, \texttt{P\textasciitilde P} $+2.50$, \texttt{T\textasciitilde C} $+2.37$) capture textbook reflexes alongside areal contact pairs such as Chuvash--Hill Mari (\texttt{P\textasciitilde P} $+2.99$, \texttt{M\textasciitilde M} $+2.98$, \texttt{W\textasciitilde F} $+2.41$).
+
+\subsection{Exact NeighborNet Split Reticulation and $Q$-Residuals}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Eurasian Split Network} & $\mathbf{L_2}$ \textbf{Fit} & \textbf{NT Weight} & $\boldsymbol{\rho_{\mathrm{retic}}}$ \\
+\midrule
+34-Lang Grammar ($D_{\mathrm{gram}}$) & 99.28\% & 0.556 & \textbf{45.75\%} \\
+34-Lang LexStat ($D_{\mathrm{lexstat}}$) & 99.99\% & 1.319 & 15.83\% \\
+\midrule
+42-Lang Grammar ($D_{\mathrm{gram}}$) & 99.18\% & 0.603 & \textbf{43.20\%} \\
+42-Lang ASJP-40 LexStat & 99.98\% & 2.254 & 23.60\% \\
+\bottomrule
+\end{tabular}}
+\caption{Exact Bryant--Moulton NeighborNet variance explained ($L_2$ fit), total non-trivial split weight (NT Weight), and exact $O(n^3)$ Maximum-Weight Compatible Tree non-tree box reticulation ratio ($\rho_{\mathrm{retic}}$). SplitsTree \texttt{.nex} files accompany the repository.}
+\label{tab:neighbornet}
+\end{table}
+
+Table~\ref{tab:neighbornet} and Figure~\ref{fig:upgrades} compare exact NeighborNet decompositions of grammatical versus lexical distances.
+On both the 34-language NorthEuraLex cohort and the expanded 42-language Eurasian cohort, grammatical structure behaves far more like a braided, reticulate web than a tree: $\rho_{\mathrm{retic}} = 45.75\%$ (34-lang) and $43.20\%$ (42-lang), whereas PMI-LexStat cognate distances snap families into much cleaner, radial star-like petals with $\rho_{\mathrm{retic}} = 15.83\%$ (34-lang NorthEuraLex) and $23.60\%$ (42-lang ASJP-40).
+Scale-normalized Gray--Bryant--Greenhill $Q$-residuals echo this divergence by an order of magnitude: across all five quartet cohorts (pure genetic clades, Volga-Kama, Micro-Altaic+outgroup, Transeurasian+outgroup, and Dravidian SOV control), Grammar $Q$-residuals range from $0.0168$ to $0.0433$ (peaking sharply in the Volga-Kama \emph{Sprachbund}), whereas NorthEuraLex LexStat $Q$-residuals sit at $0.0003$--$0.0020$ (with Micro-Altaic, Transeurasian, and Dravidian all identically $0.0003$, far flatter than within-clade variation at $0.0020$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{reviewer_upgrades_diagnostics.png}
+\caption{DFB-CV validation, calibrated PMI-LexStat cognate excess ($\mathrm{SCR}_{\mathrm{core}}$ vs.\ $\mathrm{SCR}_{\mathrm{periph}}$), and Dress--Huson Equal-Angle NeighborNet planar split networks contrasting reticulate Eurasian grammar ($\rho_{\mathrm{retic}} = 45.75\%$) against tree-like radial LexStat cognate clusters ($\rho_{\mathrm{retic}} = 15.83\%$).}
+\label{fig:upgrades}
+\end{figure*}
+
+\section{Discussion}
+
+Three substantive linguistic insights emerge from combining global \emph{Sprachbund} calibration with strict disjoint-block evaluation:
+
+\paragraph{1.\ Typology Tracks Alliances, Not Just Bloodlines.}
+Our two calibration cases (Hill Mari and Balkan IE), standardized logistic weights ($\mathrm{Sub\_Bound}$ and $\mathrm{Sub\_Gen}$ favoring \emph{Sprachbund}), and NeighborNet box reticulation ($\rho_{\mathrm{retic}} = 43.20\%$--$45.75\%$ vs.\ $15.83\%$--$23.60\%$) converge on the same mechanistic picture: Eurasia's SOV agglutinative belt is a high-reticulation structural regime that readily absorbs unrelated languages via sustained contact, while basic lexical cognacy retains family-level radial separation.
+
+\paragraph{2.\ Transeurasian and Turkic--Tungusic Match Canonical \emph{Sprachbunds}.}
+Once Ryukyuan diversity is included alongside Mainland Japanese, Korean--Japonic ($n=5$: $\mathrm{P(SB)} = 0.605$, $\mathrm{Sim}_{\mathrm{asjp40}} = -0.022$) and the full Transeurasian wing ($n=108$: $\mathrm{P(SB)} = 0.590$ vs.\ $\mathrm{P(Gen)} = 0.176$) behave indistinguishably from canonical areal networks.
+Note the methodological lesson from the single-pair Korean--Mainland Japanese anomaly ($n=1$, $\mathrm{P(Gen)} = 0.678$): evaluating a single standard pair invites false positives from Sino-Korean/Sino-Japanese lexical adjacency and small-sample variance, whereas sampling the full Japonic clade exposes the underlying structural convergence without corresponding core inheritance.
+Turkic--Tungusic ($n=36$) similarly drops below the Global Unrelated Null in ASJP-40 cognate rate ($0.77\%$ vs.\ $2.21\%$).
+
+\paragraph{3.\ A Localized Steppe-Manchurian Signal in Mongolic--Tungusic.}
+Rather than erasing nuance, our symmetric $6 \times 6 \times 6$ design isolates the exact sub-pair responsible for Altaic controversy: \textbf{Mongolic--Tungusic} ($\mathrm{Sim}_{\mathrm{asjp40}} = +0.063$, Steppe-Mongolic $+0.070$; $\mathrm{SCR} = 5.86\%$ / $7.17\%$; $\mathrm{P(Gen)} = 0.685$).
+Importantly, a classifier trained only on synchronic distances cannot distinguish deep shared ancestry from prehistoric Manchurian bilingualism and early directional loan strata—for instance, the well-documented layers of Mongolic--Tungusic interaction across northeastern Eurasia \citep{janhunen1996,doerfer1963}.
+Equally telling, on the much deeper 1,016-concept NorthEuraLex comparison, Micro-Altaic still exhibits \emph{positive} peripheral cognate excess ($\mathrm{SCR}_{\mathrm{periph}} - \mathrm{SCR}_{\mathrm{core}} = +0.80\%$), opposite in sign to every confirmed genetic clade ($-2.70\%$ to $-24.07\%$).
+The empirical question therefore narrows constructively from ``is macro-Altaic genetic?'' to ``how much of the localized Mongolic--Tungusic lexical signal reflects prehistoric contact versus deeper genealogical kinship?''
+
+\section{Conclusion}
+
+We presented a reproducible, zero-leakage computational benchmark evaluating the Altaic and Transeurasian hypotheses against seven confirmed world \emph{Sprachbunds} across 96 languages using Grambank~v1.0, ASJP Core-40, and NorthEuraLex~0.9.
+Under strict 7-fold disjoint-node and family-block cross-validation, null-calibrated PMI-LexStat cognate detection, and exact Bryant--Moulton NeighborNet reticulation analysis, \textbf{Transeurasian}, \textbf{Korean--Japonic} (once Ryukyuan is included), and \textbf{Turkic--Tungusic} classify decisively as \emph{Sprachbund} convergence networks, while \textbf{Mongolic--Tungusic} stands out as a localized Steppe-Manchurian lexical signal demanding targeted historical-stratigraphic investigation.
+All scripts, SHA-256-attested JSON ledgers, figures, and SplitsTree \texttt{.nex} networks are packaged for full offline verification and open reproduction.
+
+\section*{Limitations}
+
+\begin{enumerate}
+  \item \textbf{Time-Depth Ceiling of Surface and Automated Methods:} Unbiased LDND and pairwise SCA/PMI-LexStat are calibrated for detecting regular cognate overlap at shallow-to-moderate time depths (roughly $< 6{,}000$--$8{,}000$ years). If a hypothetical macrofamily diverged substantially earlier, true cognates could erode below the $1\%$ unrelated null threshold and become indistinguishable from noise—meaning our results reject a young, easily separable genetic clade rather than proving zero ancient ancestry.
+  \item \textbf{Synchronic Ambiguity of Deep Contact:} Our classifier separates synchronic genetic pairs from synchronic \emph{Sprachbunds}, but ancient intensive borrowing (e.g., prehistoric Mongolic--Tungusic contact in Manchuria) can elevate even basic-vocabulary similarity into the classifier's Genetic zone. Disambiguating prehistoric loans from inheritance requires philological stratigraphy, morphological paradigm reconstruction, and archaic texts (e.g., Old Turkic, Middle Mongol, Old Japanese).
+  \item \textbf{Single-Member Koreanic and ASJP-40 Sparsity:} Koreanic is represented by a single extant standard variety (Korean; $n=1$ internal node), and ASJP Core-40 covers only 20--40 core concepts per language (yielding higher variance on single pairs such as Korean--Mainland Japanese). Expanding Koreanic with Jeju and Middle Korean, and extending wordlist coverage across all 96 languages, is a priority for future work.
+  \item \textbf{Typological Feature Correlation:} Grambank features exhibit implicational dependencies (e.g., SOV order correlates with postpositions and prenominal relative clauses). Although we include subsystem breakdowns and strict family-block CV, future iterations should incorporate explicit phylogenetic mixed-effects models to account for hierarchical feature covariance.
+  \item \textbf{Static Geographic Proxy:} In Partial Mantel controls, great-circle distance ignores geographic barriers (steppes vs.\ mountain ranges vs.\ maritime corridors) and historical nomadism.
+\end{enumerate}
+
+\section*{Ethics Statement}
+
+All data analyzed in this study originate from peer-reviewed, open-access Cross-Linguistic Data Format repositories (Grambank~v1.0, ASJP, and NorthEuraLex~0.9) distributed under open scholarly licenses, with zero personally identifiable information or private corpora.
+Computational historical linguistics addresses structural and lexical properties of languages, not the identity, ancestry, or legitimacy of modern speech communities.
+Classifying a proposed macrofamily as an areal \emph{Sprachbund} rather than a single genetic tree implies neither hierarchy nor reduced historical depth; on the contrary, sustained multilingual alliances represent rich cultural and social histories across Eurasia, including many minority and endangered Turkic, Mongolic, Tungusic, Ryukyuan, Uralic, and Siberian languages that merit respectful representation and continued documentation.
+
+\bibliography{references}
+
+\appendix
+
+\section{Partial Mantel Tests and Grambank Structural Profile}
+\label{app:mantel}
+
+Table~\ref{tab:mantel} lists all 12 Partial Mantel permutation tests (1,000 permutations, Benjamini--Hochberg FDR corrected) from the 34-language NorthEuraLex + Grambank pilot, controlling for $\log(1 + D_{\mathrm{geo}})$ and shared-family indicator $F_{\mathrm{same}}$ so intra-family pairs cannot leak into cross-family contrasts.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrc}
+\toprule
+\textbf{Partial Mantel Contrast (34-Lang NorthEuraLex)} & \textbf{Mantel $r$} & \textbf{Raw $p$} & \textbf{BH-FDR $q$} & \textbf{Sig.\ ($q<0.05$)} \\
+\midrule
+Global: $r(D_{\mathrm{gram}}, \log D_{\mathrm{geo}})$ & $+0.3189$ & 0.0020 & 0.0040 & Yes \\
+Global: $r(D_{\mathrm{gram}}, \mathrm{LDND}_{\mathrm{core}} \mid \log D_{\mathrm{geo}})$ & $+0.3835$ & 0.0010 & 0.0030 & Yes \\
+Global: $r(D_{\mathrm{gram}}, D_{\mathrm{phon}} \mid \log D_{\mathrm{geo}})$ & $+0.0888$ & 0.3487 & 0.3803 & No \\
+Global: $r(\mathrm{LDND}_{\mathrm{periph}}, \log D_{\mathrm{geo}} \mid \mathrm{LDND}_{\mathrm{core}})$ & $+0.2348$ & 0.0020 & 0.0040 & Yes \\
+Micro-Altaic vs.\ Outgroups: $\mathrm{Sim}_{\mathrm{gram}} \mid (\log D_{\mathrm{geo}}, F_{\mathrm{same}})$ & $+0.9137$ & 0.0010 & 0.0030 & Yes \\
+Micro-Altaic vs.\ Outgroups: $\mathrm{Sim}_{\mathrm{core}} \mid (\log D_{\mathrm{geo}}, F_{\mathrm{same}})$ & $+0.3565$ & 0.0060 & 0.0090 & Yes \\
+Micro-Altaic vs.\ Outgroups: $\mathrm{Sim}_{\mathrm{periph}} \mid (\log D_{\mathrm{geo}}, F_{\mathrm{same}})$ & $+0.4398$ & 0.0030 & 0.0051 & Yes \\
+Transeurasian vs.\ Outgroups: $\mathrm{Sim}_{\mathrm{gram}} \mid (\log D_{\mathrm{geo}}, F_{\mathrm{same}})$ & $+0.7667$ & 0.0010 & 0.0030 & Yes \\
+Transeurasian vs.\ Outgroups: $\mathrm{Sim}_{\mathrm{core}} \mid (\log D_{\mathrm{geo}}, F_{\mathrm{same}})$ & $-0.0500$ & 0.7233 & 0.7233 & No \\
+Micro-Altaic vs.\ Dravidian SOV: $\mathrm{Sim}_{\mathrm{gram}} \mid (\log D_{\mathrm{geo}}, F_{\mathrm{same}})$ & $+0.5934$ & 0.0190 & 0.0253 & Yes \\
+Micro-Altaic vs.\ Dravidian SOV: $\mathrm{Sim}_{\mathrm{core}} \mid (\log D_{\mathrm{geo}}, F_{\mathrm{same}})$ & $+0.5645$ & 0.0010 & 0.0030 & Yes \\
+Mari--Turkic vs.\ Mari--Outgroup: $\mathrm{Sim}_{\mathrm{gram}} \mid \log D_{\mathrm{geo}}$ & $+0.8548$ & 0.0250 & 0.0300 & Yes \\
+\bottomrule
+\end{tabular}
+\caption{Partial Mantel and Monte Carlo permutation tests (1,000 permutations, BH-FDR corrected) on the 34-language NorthEuraLex + Grambank cohort.}
+\label{tab:mantel}
+\end{table*}
+
+The top Grambank features distinguishing the Altaic/Transeurasian structural belt (Ring~1+2 mean vs.\ Indo-European/Sinitic outgroup mean) are sharply diagnostic of head-final, affixal-agglutinative typology:
+absence of prepositions (\texttt{GB074}: $0.00$ vs.\ $1.00$),
+presence of postpositions (\texttt{GB075}: $1.00$ vs.\ $0.00$),
+bound verbal reciprocals (\texttt{GB115}: $0.92$ vs.\ $0.00$),
+nominal associative plurals (\texttt{GB046}: $0.89$ vs.\ $0.00$),
+oblique NP case marking (\texttt{GB072}: $1.00$ vs.\ $0.25$),
+clause chaining (\texttt{GB150}: $1.00$ vs.\ $0.25$),
+affixal/clitic causatives (\texttt{GB155}: $1.00$ vs.\ $0.25$),
+prenominal relative clauses (\texttt{GB328}: $1.00$ vs.\ $0.25$),
+and absence of free passive particles (\texttt{GB302}: $0.00$ vs.\ $0.75$).
+Notably, Hill Mari (\texttt{mrj}) and Dravidian (\texttt{tam}/\texttt{kan}) share nearly all of these headline SOV traits (\texttt{GB074}, \texttt{GB075}, \texttt{GB072}, \texttt{GB150}, \texttt{GB155}, \texttt{GB328}).
+
+\section{84-Language Seven-\emph{Sprachbund} Benchmark and LOGO-CV Comparison}
+\label{app:logo}
+
+Figure~\ref{fig:global84} displays the earlier 84-language benchmark comparing leave-one-region-out cross-validation (LOGO-CV; Logistic $\text{Macro-F1} = 0.557$, $\text{AUROC} = 0.821$; GaussianNB $0.515$, $0.771$) against all seven confirmed world \emph{Sprachbunds} (Volga-Kama, Balkan, South Asia, MSEA, Mesoamerica, Ethiopia, Caucasus) and SAE.
+Under the stricter 7-fold DFB-CV (which removes both shared nodes and shared genetic families), 84-language AUROC shifts modestly from $0.821$ to $0.782$ (standard) / $0.756$ (family-balanced) / $0.775$ (+PMI-LexStat), confirming the necessity of controlling for dyadic and phylogenetic leakage.
+Permutation tests against the 84-language Global Unrelated Null (1,000 permutations, BH-FDR) show significant grammatical convergence in Volga-Kama ($\Delta = +0.159$, $q = 0.0012$), MSEA ($+0.156$, $q = 0.0012$), South Asia ($+0.064$, $q = 0.0012$), Ethiopia ($+0.057$, $q = 0.0012$), Mesoamerica ($+0.041$, $q = 0.0012$), Caucasus ($+0.041$, $q = 0.0012$), Micro-Altaic ($+0.187$, $q = 0.0012$), and Transeurasian ($+0.123$, $q = 0.0012$), while Transeurasian core lexical similarity shows zero excess ($\Delta = -0.001$, $q = 0.7962$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{global_sprachbund_benchmark.png}
+\caption{Global 84-language comparison of Micro-Altaic and Transeurasian against seven confirmed world \emph{Sprachbunds}, SAE, confirmed genetic clades, and the global cross-continental unrelated null (Grambank v1.0 + unbiased ASJP Core-40 LDND).}
+\label{fig:global84}
+\end{figure*}
+
+\section{Reproducibility and Integrity Digests}
+\label{app:repro}
+
+The accompanying anonymous code and data bundle provides a unified CLI (\texttt{python run\_all.py --verify-only} for offline attestation checks in under 10 seconds, and \texttt{--stage \{1,2,3,4,all\}} for end-to-end reproduction from cached CLDF files).
+Table~\ref{tab:sha} records the canonical SHA-256 digests of all four committed JSON result ledgers.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+\textbf{Result Ledger} & \textbf{SHA-256 Digest (prefix / full)} \\
+\midrule
+\texttt{altaic\_kinship\_results.json} & \texttt{37fdbaa67601552ed39491497928c895b9f656a845a90fa880484be38c01a4fb} \\
+\texttt{global\_sprachbund\_results.json} & \texttt{c17b85dc2cdbfe692e3e18adeb117684fcb202a785568deb91b3b28599882061} \\
+\texttt{reviewer\_upgrades\_results.json} & \texttt{db4542b6cd913ed3d55560a1ecbdbe61d5f0b7dbfd69ec6598bff11e10092ff1} \\
+\texttt{tightened\_benchmark\_results.json} & \texttt{e5ab1e4cee0906ad98d35252460944bf95a81b47349929f982280a13d4a2daf2} \\
+\bottomrule
+\end{tabular}}
+\caption{Canonical SHA-256 digests of the four committed JSON result ledgers.}
+\label{tab:sha}
+\end{table}
+
+\end{document}

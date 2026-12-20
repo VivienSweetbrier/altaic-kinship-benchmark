@@ -130,14 +130,23 @@ def test_zero_host_path_leaks() -> None:
             continue
         if fpath.suffix.lower() not in exts:
             continue
-        # Do not trigger on this test file's own regex literal
-        if fpath.resolve() == Path(__file__).resolve():
+        # Do not trigger on test/verifier files' own regex literals
+        if fpath.resolve() in {
+            Path(__file__).resolve(),
+            (ROOT / "docs" / "latex" / "verify_latex.py").resolve(),
+        }:
             continue
         txt = fpath.read_text(encoding="utf-8", errors="ignore")
         for pat in patterns:
             if pat.search(txt):
                 leaks.append((str(fpath.relative_to(ROOT)), pat.pattern))
     assert not leaks, f"Host-path leaks detected: {leaks}"
+
+
+def test_latex_manuscript() -> None:
+    from docs.latex.verify_latex import verify_all
+
+    verify_all()
 
 
 if __name__ == "__main__":
@@ -147,6 +156,7 @@ if __name__ == "__main__":
         ("PNG figure headers & sizes", test_png_figures),
         ("Core algorithmic invariants", test_algorithmic_invariants),
         ("Zero host-path leaks", test_zero_host_path_leaks),
+        ("ACL/SIGTYP LaTeX manuscript", test_latex_manuscript),
     ]
     for name, fn in tests:
         fn()
