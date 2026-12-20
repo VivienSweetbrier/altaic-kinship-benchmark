@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "altaic-kinship-benchmark"
+version = "1.0.0"
+description = "Reproducible computational benchmark testing Altaic & Transeurasian against seven confirmed world Sprachbunds."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "scikit-learn>=1.5",
+    "networkx>=3.3",
+    "matplotlib>=3.9",
+    "Levenshtein>=0.25",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

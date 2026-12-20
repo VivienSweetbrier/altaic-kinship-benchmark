@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, code, or SplitsTree networks, please cite it as below."
+title: "Bloodlines vs. Alliances: Testing the Altaic and Transeurasian Hypotheses Against Seven Confirmed World Sprachbunds"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: "MIT"
+type: software
+authors:
+  - name: "Altaic Kinship Benchmark Authors"
+keywords:
+  - computational-linguistics
+  - historical-linguistics
+  - typology
+  - sprachbund
+  - altaic
+  - transeurasian
+  - grambank
+  - asjp
+  - northeuralex
+  - lexstat
+  - neighbornet
+abstract: >-
+  A reproducible computational historical linguistics benchmark comparing
+  Micro-Altaic (6 Turkic, 6 Mongolic, 6 Tungusic) and Transeurasian
+  (Korean + 5 Japonic/Ryukyuan) against seven world-canonical confirmed
+  Sprachbunds (Volga-Kama, Balkan, South Asia, Mainland Southeast Asia,
+  Mesoamerica, Ethiopia, and Caucasus) across 96 languages using Grambank,
+  ASJP Core-40, NorthEuraLex, strict disjoint-node and family-block
+  cross-validation (DFB-CV), SCA/PMI-LexStat cognate clustering, and exact
+  Bryant-Moulton NeighborNet split decompositions.

@@ -1,0 +1,1157 @@
+{
+  "metadata": {
+    "cohort_size": 34,
+    "core_concepts": 107,
+    "periph_concepts": 909,
+    "unique_ipa_tokens": 366,
+    "min_grambank_attested": 153,
+    "max_grambank_attested": 195,
+    "min_grambank_pairwise_overlap": 133,
+    "attestation": "probabilistic_structural",
+    "sha256": "37fdbaa67601552ed39491497928c895b9f656a845a90fa880484be38c01a4fb"
+  },
+  "coverage": [
+    [
+      "tur",
+      "Turkish",
+      "Ring1_MicroAltaic",
+      195
+    ],
+    [
+      "uzn",
+      "Uzbek",
+      "Ring1_MicroAltaic",
+      193
+    ],
+    [
+      "bak",
+      "Bashkir",
+      "Ring1_MicroAltaic",
+      161
+    ],
+    [
+      "tat",
+      "Tatar",
+      "Ring1_MicroAltaic",
+      176
+    ],
+    [
+      "sah",
+      "Sakha",
+      "Ring1_MicroAltaic",
+      190
+    ],
+    [
+      "chv",
+      "Chuvash",
+      "Ring1_MicroAltaic",
+      193
+    ],
+    [
+      "khk",
+      "Khalkha",
+      "Ring1_MicroAltaic",
+      185
+    ],
+    [
+      "xal",
+      "Kalmyk",
+      "Ring1_MicroAltaic",
+      165
+    ],
+    [
+      "evn",
+      "Evenki",
+      "Ring1_MicroAltaic",
+      158
+    ],
+    [
+      "gld",
+      "Nanai",
+      "Ring1_MicroAltaic",
+      195
+    ],
+    [
+      "kor",
+      "Korean",
+      "Ring2_Transeurasian",
+      185
+    ],
+    [
+      "jpn",
+      "Japanese",
+      "Ring2_Transeurasian",
+      193
+    ],
+    [
+      "mrj",
+      "Hill Mari",
+      "Ring3_InLaws",
+      153
+    ],
+    [
+      "kpv",
+      "Komi-Zyrian",
+      "Ring3_InLaws",
+      186
+    ],
+    [
+      "mdf",
+      "Moksha",
+      "Ring3_InLaws",
+      195
+    ],
+    [
+      "yrk",
+      "Tundra Nenets",
+      "Ring3_InLaws",
+      190
+    ],
+    [
+      "nio",
+      "Nganasan",
+      "Ring3_InLaws",
+      194
+    ],
+    [
+      "ykg",
+      "N. Yukaghir",
+      "Ring3_InLaws",
+      191
+    ],
+    [
+      "ket",
+      "Ket",
+      "Ring3_InLaws",
+      183
+    ],
+    [
+      "ckt",
+      "Chukchi",
+      "Ring3_InLaws",
+      195
+    ],
+    [
+      "niv",
+      "Nivkh",
+      "Ring3_InLaws",
+      183
+    ],
+    [
+      "ain",
+      "Hokkaido Ainu",
+      "Ring3_InLaws",
+      176
+    ],
+    [
+      "fin",
+      "Finnish",
+      "Ring4_UralicOut",
+      195
+    ],
+    [
+      "ekk",
+      "Estonian",
+      "Ring4_UralicOut",
+      195
+    ],
+    [
+      "sme",
+      "N. Sami",
+      "Ring4_UralicOut",
+      167
+    ],
+    [
+      "hun",
+      "Hungarian",
+      "Ring4_UralicOut",
+      189
+    ],
+    [
+      "tam",
+      "Tamil",
+      "Ring4_SOV_Control",
+      195
+    ],
+    [
+      "kan",
+      "Kannada",
+      "Ring4_SOV_Control",
+      191
+    ],
+    [
+      "rus",
+      "Russian",
+      "Ring4_Outgroup",
+      193
+    ],
+    [
+      "eng",
+      "English",
+      "Ring4_Outgroup",
+      195
+    ],
+    [
+      "pes",
+      "Western Farsi",
+      "Ring4_Outgroup",
+      183
+    ],
+    [
+      "cmn",
+      "Mandarin",
+      "Ring4_Outgroup",
+      195
+    ],
+    [
+      "eus",
+      "Basque",
+      "Ring4_Outgroup",
+      188
+    ],
+    [
+      "kat",
+      "Georgian",
+      "Ring4_Outgroup",
+      191
+    ]
+  ],
+  "vh_nmi": {
+    "tur": 0.30617444466825744,
+    "uzn": 0.03956116267051838,
+    "bak": 0.39530842472141353,
+    "tat": 0.22553356952102677,
+    "sah": 0.4242753893891144,
+    "chv": 0.22783647543818258,
+    "khk": 0.41513274365287584,
+    "xal": 0.28876920798957517,
+    "evn": 0.15225469690605845,
+    "gld": 0.23710938019744213,
+    "kor": 0.037514392178023596,
+    "jpn": 0.037758412634947475,
+    "mrj": 0.258887512959515,
+    "kpv": 0.027388979224288984,
+    "mdf": 0.07887107150151139,
+    "yrk": 0.04550891752181542,
+    "nio": 0.09542445323182949,
+    "ykg": 0.09903542810021013,
+    "ket": 0.05283623072161688,
+    "ckt": 0.06163024894011218,
+    "niv": 0.23883717522340775,
+    "ain": 0.04892667778565869,
+    "fin": 0.1313761986123627,
+    "ekk": 0.05507669238139766,
+    "sme": 0.07978354327407619,
+    "hun": 0.20514191643726296,
+    "tam": 0.04843840055719825,
+    "kan": 0.051961436636737954,
+    "rus": 0.26853370356260997,
+    "eng": 0.2616813876180729,
+    "pes": 0.031163455314081264,
+    "cmn": 0.2309122187771732,
+    "eus": 0.03548519202763611,
+    "kat": 0.018286187285210587
+  },
+  "group_summaries": [
+    {
+      "group": "Within-Turkic (Bloodline)",
+      "n_pairs": 15,
+      "sim_gram_mean": 0.8781342727519496,
+      "sim_gram_sd": 0.034131340765348545,
+      "sim_core_mean": 0.22572919521049356,
+      "sim_core_sd": 0.1257608699465315,
+      "sim_periph_mean": 0.1257485895280492,
+      "sim_periph_sd": 0.10326025468974027,
+      "sim_phon_mean": 0.7525615920514614,
+      "sim_phon_sd": 0.07972483839978378,
+      "api_mean": 0.6524050775414557,
+      "api_sd": 0.10657991312853743,
+      "lei_mean": -0.09998060568244445,
+      "lei_sd": 0.05078874095230869,
+      "geo_km_mean": 2750.60921942805,
+      "geo_km_sd": 1800.757698722648
+    },
+    {
+      "group": "Within-Mongolic (Bloodline)",
+      "n_pairs": 1,
+      "sim_gram_mean": 0.9125,
+      "sim_gram_sd": 0.0,
+      "sim_core_mean": 0.37450324035190563,
+      "sim_core_sd": 0.0,
+      "sim_periph_mean": 0.29040584634171374,
+      "sim_periph_sd": 0.0,
+      "sim_phon_mean": 0.8227543801188318,
+      "sim_phon_sd": 0.0,
+      "api_mean": 0.5379967596480943,
+      "api_sd": 0.0,
+      "lei_mean": -0.0840973940101919,
+      "lei_sd": 0.0,
+      "geo_km_mean": 4465.789759009869,
+      "geo_km_sd": 0.0
+    },
+    {
+      "group": "Within-Tungusic (Bloodline)",
+      "n_pairs": 1,
+      "sim_gram_mean": 0.8164556962025317,
+      "sim_gram_sd": 0.0,
+      "sim_core_mean": 0.20191682405450506,
+      "sim_core_sd": 0.0,
+      "sim_periph_mean": 0.1352666746370932,
+      "sim_periph_sd": 0.0,
+      "sim_phon_mean": 0.8600471648344281,
+      "sim_phon_sd": 0.0,
+      "api_mean": 0.6145388721480266,
+      "api_sd": 0.0,
+      "lei_mean": -0.06665014941741187,
+      "lei_sd": 0.0,
+      "geo_km_mean": 2576.6456288026184,
+      "geo_km_sd": 0.0
+    },
+    {
+      "group": "Within-Uralic Core (Bloodline)",
+      "n_pairs": 21,
+      "sim_gram_mean": 0.7976221671888171,
+      "sim_gram_sd": 0.05227536339835312,
+      "sim_core_mean": 0.06683332326653411,
+      "sim_core_sd": 0.08473159383559711,
+      "sim_periph_mean": 0.030708028136110316,
+      "sim_periph_sd": 0.04267802166198958,
+      "sim_phon_mean": 0.7360101884267662,
+      "sim_phon_sd": 0.06742491544591625,
+      "api_mean": 0.730788843922283,
+      "api_sd": 0.06485601680706728,
+      "lei_mean": -0.036125295130423785,
+      "lei_sd": 0.04648703712868604,
+      "geo_km_mean": 1702.3475707019159,
+      "geo_km_sd": 744.8970626967056
+    },
+    {
+      "group": "Within-Indo-European (Bloodline)",
+      "n_pairs": 3,
+      "sim_gram_mean": 0.6866181564219448,
+      "sim_gram_sd": 0.04642513665399034,
+      "sim_core_mean": 0.027226501385543427,
+      "sim_core_sd": 0.001630520143972611,
+      "sim_periph_mean": 0.016713345585297173,
+      "sim_periph_sd": 0.006419059041194688,
+      "sim_phon_mean": 0.6296442571784824,
+      "sim_phon_sd": 0.1312525268297451,
+      "api_mean": 0.6593916550364014,
+      "api_sd": 0.045523066480455954,
+      "lei_mean": -0.010513155800246254,
+      "lei_sd": 0.005051856446119548,
+      "geo_km_mean": 3764.174900321463,
+      "geo_km_sd": 1369.1039202291374
+    },
+    {
+      "group": "Mari <-> West Uralic (Bloodline)",
+      "n_pairs": 3,
+      "sim_gram_mean": 0.8598349315395257,
+      "sim_gram_sd": 0.014010055573252257,
+      "sim_core_mean": 0.08050873939593402,
+      "sim_core_sd": 0.014192780950008496,
+      "sim_periph_mean": 0.024818977332432917,
+      "sim_periph_sd": 0.01024088316776059,
+      "sim_phon_mean": 0.7108884770364821,
+      "sim_phon_sd": 0.03829756150299393,
+      "api_mean": 0.7793261921435918,
+      "api_sd": 0.017691565481442767,
+      "lei_mean": -0.055689762063501104,
+      "lei_sd": 0.00870255817945267,
+      "geo_km_mean": 1501.1332356291125,
+      "geo_km_sd": 286.3487818400542
+    },
+    {
+      "group": "Mari <-> Chuvash/Tatar (Sprachbund)",
+      "n_pairs": 2,
+      "sim_gram_mean": 0.8741197183098591,
+      "sim_gram_sd": 0.001244906304905931,
+      "sim_core_mean": 0.034863451100332066,
+      "sim_core_sd": 0.018882360618598257,
+      "sim_periph_mean": 0.054467176239202,
+      "sim_periph_sd": 0.022410733197483556,
+      "sim_phon_mean": 0.7553303179889723,
+      "sim_phon_sd": 0.030792426422753268,
+      "api_mean": 0.8392562672095271,
+      "api_sd": 0.017637454313692326,
+      "lei_mean": 0.019603725138869932,
+      "lei_sd": 0.003528372578885301,
+      "geo_km_mean": 190.15163836568212,
+      "geo_km_sd": 117.91994222167513
+    },
+    {
+      "group": "Hungarian <-> Turkic (Steppe Contact)",
+      "n_pairs": 3,
+      "sim_gram_mean": 0.7433692449652322,
+      "sim_gram_sd": 0.022871923398075332,
+      "sim_core_mean": 0.03263739224541495,
+      "sim_core_sd": 0.001222207475996779,
+      "sim_periph_mean": 0.016352408188557394,
+      "sim_periph_sd": 0.005881515131556536,
+      "sim_phon_mean": 0.7458506194361524,
+      "sim_phon_sd": 0.008127264896635058,
+      "api_mean": 0.7107318527198173,
+      "api_sd": 0.02332858548629126,
+      "lei_mean": -0.01628498405685756,
+      "lei_sd": 0.005980491846088976,
+      "geo_km_mean": 1908.9558430166537,
+      "geo_km_sd": 515.8628184117011
+    },
+    {
+      "group": "Sakha <-> Evenki/Yukaghir (Siberian Contact)",
+      "n_pairs": 2,
+      "sim_gram_mean": 0.7712361168243521,
+      "sim_gram_sd": 0.02436042489690386,
+      "sim_core_mean": 0.013701623674563124,
+      "sim_core_sd": 0.011708732643103193,
+      "sim_periph_mean": 0.01874698716606532,
+      "sim_periph_sd": 0.001691072578995302,
+      "sim_phon_mean": 0.6817800658690908,
+      "sim_phon_sd": 4.287180437974302e-05,
+      "api_mean": 0.7575344931497889,
+      "api_sd": 0.03606915754000706,
+      "lei_mean": 0.005045363491502197,
+      "lei_sd": 0.013399805222098495,
+      "geo_km_mean": 1322.4407411192255,
+      "geo_km_sd": 75.07534632617298
+    },
+    {
+      "group": "Micro-Altaic Cross-Family (All)",
+      "n_pairs": 28,
+      "sim_gram_mean": 0.8391814474771371,
+      "sim_gram_sd": 0.02595531257828964,
+      "sim_core_mean": 0.012754575125253973,
+      "sim_core_sd": 0.010382817457590555,
+      "sim_periph_mean": 0.020516669759114703,
+      "sim_periph_sd": 0.007194948249768807,
+      "sim_phon_mean": 0.7189640489841514,
+      "sim_phon_sd": 0.07301052696835558,
+      "api_mean": 0.8264268723518831,
+      "api_sd": 0.027271596530250602,
+      "lei_mean": 0.007762094633860731,
+      "lei_sd": 0.01268997348026457,
+      "geo_km_mean": 3529.351407086574,
+      "geo_km_sd": 1855.421699723407
+    },
+    {
+      "group": "Micro-Altaic Neighbors (<2500 km)",
+      "n_pairs": 10,
+      "sim_gram_mean": 0.8343047973288774,
+      "sim_gram_sd": 0.02386269761445999,
+      "sim_core_mean": 0.012261224680352689,
+      "sim_core_sd": 0.011106119534163359,
+      "sim_periph_mean": 0.02025345904360689,
+      "sim_periph_sd": 0.007886738599772168,
+      "sim_phon_mean": 0.698995071690536,
+      "sim_phon_sd": 0.06368647669463835,
+      "api_mean": 0.8220435726485247,
+      "api_sd": 0.026713064737294578,
+      "lei_mean": 0.007992234363254202,
+      "lei_sd": 0.014110399666119258,
+      "geo_km_mean": 1523.2333128789833,
+      "geo_km_sd": 454.71016034061284
+    },
+    {
+      "group": "Micro-Altaic Distant (>=2500 km)",
+      "n_pairs": 18,
+      "sim_gram_mean": 0.8418906975595036,
+      "sim_gram_sd": 0.02732647921424909,
+      "sim_core_mean": 0.013028658705754684,
+      "sim_core_sd": 0.010280704646580307,
+      "sim_periph_mean": 0.02066289793439682,
+      "sim_periph_sd": 0.007016086850738268,
+      "sim_phon_mean": 0.7300579252583822,
+      "sim_phon_sd": 0.07716211364684089,
+      "api_mean": 0.8288620388537489,
+      "api_sd": 0.028033399333714695,
+      "lei_mean": 0.007634239228642136,
+      "lei_sd": 0.012259935297383444,
+      "geo_km_mean": 4643.8614594241235,
+      "geo_km_sd": 1294.4584057728443
+    },
+    {
+      "group": "Turkic <-> Mongolic",
+      "n_pairs": 12,
+      "sim_gram_mean": 0.8551454545749384,
+      "sim_gram_sd": 0.0198356822010873,
+      "sim_core_mean": 0.010789326367828663,
+      "sim_core_sd": 0.009550623952253826,
+      "sim_periph_mean": 0.020113267089532056,
+      "sim_periph_sd": 0.0071667186389996465,
+      "sim_phon_mean": 0.6914926141560157,
+      "sim_phon_sd": 0.07334140504712106,
+      "api_mean": 0.8443561282071098,
+      "api_sd": 0.017401525772723903,
+      "lei_mean": 0.009323940721703394,
+      "lei_sd": 0.009148711406486152,
+      "geo_km_mean": 2831.6297487370252,
+      "geo_km_sd": 1678.160483636259
+    },
+    {
+      "group": "Mongolic <-> Tungusic",
+      "n_pairs": 4,
+      "sim_gram_mean": 0.8219112983818866,
+      "sim_gram_sd": 0.027760026138731825,
+      "sim_core_mean": 0.021669040133038858,
+      "sim_core_sd": 0.010647350513741301,
+      "sim_periph_mean": 0.016822551479698966,
+      "sim_periph_sd": 0.008111036324519195,
+      "sim_phon_mean": 0.6888681273637791,
+      "sim_phon_sd": 0.059895568467263724,
+      "api_mean": 0.8002422582488478,
+      "api_sd": 0.036524707584396895,
+      "lei_mean": -0.004846488653339892,
+      "lei_sd": 0.015539887899729807,
+      "geo_km_mean": 3603.1980268733264,
+      "geo_km_sd": 2051.3029978431096
+    },
+    {
+      "group": "Turkic <-> Tungusic",
+      "n_pairs": 12,
+      "sim_gram_mean": 0.8289741567444192,
+      "sim_gram_sd": 0.023448137302207753,
+      "sim_core_mean": 0.011748335546750985,
+      "sim_core_sd": 0.01040478056822958,
+      "sim_periph_mean": 0.022151445188502594,
+      "sim_periph_sd": 0.007050213979705631,
+      "sim_phon_mean": 0.7564674576857443,
+      "sim_phon_sd": 0.0635582778789691,
+      "api_mean": 0.8172258211976682,
+      "api_sd": 0.021599507036205275,
+      "lei_mean": 0.010403109641751609,
+      "lei_sd": 0.01332777920249978,
+      "geo_km_mean": 4202.457525507204,
+      "geo_km_sd": 1859.8015337757324
+    },
+    {
+      "group": "Korean <-> Japanese",
+      "n_pairs": 1,
+      "sim_gram_mean": 0.8306010928961749,
+      "sim_gram_sd": 0.0,
+      "sim_core_mean": -0.020583844193144296,
+      "sim_core_sd": 0.0,
+      "sim_periph_mean": 0.014993434230500924,
+      "sim_periph_sd": 0.0,
+      "sim_phon_mean": 0.8415697371603592,
+      "sim_phon_sd": 0.0,
+      "api_mean": 0.8511849370893192,
+      "api_sd": 0.0,
+      "lei_mean": 0.03557727842364522,
+      "lei_sd": 0.0,
+      "geo_km_mean": 686.2646759495957,
+      "geo_km_sd": 0.0
+    },
+    {
+      "group": "Core Altaic <-> Korean/Japanese",
+      "n_pairs": 20,
+      "sim_gram_mean": 0.7745220991529994,
+      "sim_gram_sd": 0.024877931308935706,
+      "sim_core_mean": 0.0026270904408686123,
+      "sim_core_sd": 0.008981701463679263,
+      "sim_periph_mean": 0.001593404370497925,
+      "sim_periph_sd": 0.004379742349446048,
+      "sim_phon_mean": 0.6744112440536911,
+      "sim_phon_sd": 0.07784355243362925,
+      "api_mean": 0.7718950087121309,
+      "api_sd": 0.026915152952743625,
+      "lei_mean": -0.0010336860703706874,
+      "lei_sd": 0.010759768095514127,
+      "geo_km_mean": 4968.108830338477,
+      "geo_km_sd": 2171.9938728472857
+    },
+    {
+      "group": "Core Altaic <-> Siberian In-Laws",
+      "n_pairs": 60,
+      "sim_gram_mean": 0.7167372854910113,
+      "sim_gram_sd": 0.07267082786129327,
+      "sim_core_mean": 0.0041043120160547935,
+      "sim_core_sd": 0.011359521510825449,
+      "sim_periph_mean": 0.007178177692127283,
+      "sim_periph_sd": 0.006211177477498287,
+      "sim_phon_mean": 0.6745430013625943,
+      "sim_phon_sd": 0.07842178727825187,
+      "api_mean": 0.7126329734749565,
+      "api_sd": 0.07093770618756162,
+      "lei_mean": 0.0030738656760724904,
+      "lei_sd": 0.010920717557470561,
+      "geo_km_mean": 3984.006415078237,
+      "geo_km_sd": 1985.3180985071608
+    },
+    {
+      "group": "Core Altaic <-> Dravidian (SOV Control)",
+      "n_pairs": 20,
+      "sim_gram_mean": 0.7929037523423735,
+      "sim_gram_sd": 0.027544098377278954,
+      "sim_core_mean": -0.0008095382736987067,
+      "sim_core_sd": 0.0063549725148258135,
+      "sim_periph_mean": 0.0022764349531700034,
+      "sim_periph_sd": 0.0053582288348079776,
+      "sim_phon_mean": 0.5861632867977253,
+      "sim_phon_sd": 0.10031137432797023,
+      "api_mean": 0.7937132906160721,
+      "api_sd": 0.027302933228878223,
+      "lei_mean": 0.00308597322686871,
+      "lei_sd": 0.008270740283464948,
+      "geo_km_mean": 5400.494977114431,
+      "geo_km_sd": 1051.1994705971003
+    },
+    {
+      "group": "Core Altaic <-> Basque (SOV Control)",
+      "n_pairs": 10,
+      "sim_gram_mean": 0.6976205472373983,
+      "sim_gram_sd": 0.017590064978350334,
+      "sim_core_mean": 0.005299715279409723,
+      "sim_core_sd": 0.008817336607360256,
+      "sim_periph_mean": 0.008642041624098762,
+      "sim_periph_sd": 0.004330108395863979,
+      "sim_phon_mean": 0.7147252318834945,
+      "sim_phon_sd": 0.06886457326435008,
+      "api_mean": 0.6923208319579885,
+      "api_sd": 0.018836513049420762,
+      "lei_mean": 0.0033423263446890395,
+      "lei_sd": 0.007953162624249,
+      "geo_km_mean": 5433.000217730371,
+      "geo_km_sd": 2088.912417554961
+    },
+    {
+      "group": "Core Altaic <-> External Outgroups",
+      "n_pairs": 60,
+      "sim_gram_mean": 0.6850028878915169,
+      "sim_gram_sd": 0.0347271367899503,
+      "sim_core_mean": 0.0031257554411845043,
+      "sim_core_sd": 0.01241886899072984,
+      "sim_periph_mean": 0.008268638733114142,
+      "sim_periph_sd": 0.013262689060645696,
+      "sim_phon_mean": 0.6427023754604541,
+      "sim_phon_sd": 0.09040950532348631,
+      "api_mean": 0.6818771324503324,
+      "api_sd": 0.034740352355843475,
+      "lei_mean": 0.005142883291929638,
+      "lei_sd": 0.010264493598805467,
+      "geo_km_mean": 3966.502681218353,
+      "geo_km_sd": 2106.3324961653434
+    }
+  ],
+  "landmark_pairs": [
+    {
+      "sim_gram": 0.8923076923076922,
+      "sim_core": 0.41002493147611363,
+      "sim_periph": 0.1937972016049807,
+      "sim_phon": 0.8407324599061896,
+      "api": 0.4822827608315786,
+      "lei": -0.21622772987113292,
+      "geo_km": 195.29870640323907,
+      "pair": "fin-ekk",
+      "desc": "Confirmed Uralic Bloodline"
+    },
+    {
+      "sim_gram": 0.8860103626943006,
+      "sim_core": 0.3711637873264383,
+      "sim_periph": 0.19598386368532172,
+      "sim_phon": 0.6813604485250261,
+      "api": 0.5148465753678623,
+      "lei": -0.17517992364111656,
+      "geo_km": 2899.5064011254995,
+      "pair": "tur-uzn",
+      "desc": "Confirmed Turkic Bloodline"
+    },
+    {
+      "sim_gram": 0.9125,
+      "sim_core": 0.37450324035190563,
+      "sim_periph": 0.29040584634171374,
+      "sim_phon": 0.8227543801188318,
+      "api": 0.5379967596480943,
+      "lei": -0.0840973940101919,
+      "geo_km": 4465.789759009869,
+      "pair": "khk-xal",
+      "desc": "Confirmed Mongolic Bloodline"
+    },
+    {
+      "sim_gram": 0.8164556962025317,
+      "sim_core": 0.20191682405450506,
+      "sim_periph": 0.1352666746370932,
+      "sim_phon": 0.8600471648344281,
+      "api": 0.6145388721480266,
+      "lei": -0.06665014941741187,
+      "geo_km": 2576.6456288026184,
+      "pair": "evn-gld",
+      "desc": "Confirmed Tungusic Bloodline"
+    },
+    {
+      "sim_gram": 0.8758169934640523,
+      "sim_core": 0.08643897905314046,
+      "sim_periph": 0.021499898758559177,
+      "sim_phon": 0.7430084443832348,
+      "api": 0.7893780144109118,
+      "lei": -0.06493908029458129,
+      "geo_km": 1359.5031898016744,
+      "pair": "mrj-fin",
+      "desc": "Mari <-> Finnish (Genetic Bloodline)"
+    },
+    {
+      "sim_gram": 0.875,
+      "sim_core": 0.048215296338552704,
+      "sim_periph": 0.0703139576545051,
+      "sim_phon": 0.7335567844562557,
+      "api": 0.8267847036614473,
+      "lei": 0.022098661315952395,
+      "geo_km": 106.76964758360975,
+      "pair": "mrj-chv",
+      "desc": "Mari <-> Chuvash (Known Sprachbund)"
+    },
+    {
+      "sim_gram": 0.8732394366197183,
+      "sim_core": 0.021511605862111427,
+      "sim_periph": 0.038620394823898896,
+      "sim_phon": 0.777103851521689,
+      "api": 0.8517278307576068,
+      "lei": 0.01710878896178747,
+      "geo_km": 273.5336291477545,
+      "pair": "mrj-tat",
+      "desc": "Mari <-> Tatar (Known Sprachbund)"
+    },
+    {
+      "sim_gram": 0.7884615384615384,
+      "sim_core": 0.005422299423524568,
+      "sim_periph": 0.019942756054151523,
+      "sim_phon": 0.6818103808126894,
+      "api": 0.7830392390380139,
+      "lei": 0.014520456630626954,
+      "geo_km": 1269.3544546320602,
+      "pair": "sah-evn",
+      "desc": "Sakha <-> Evenki (Siberian Contact)"
+    },
+    {
+      "sim_gram": 0.8756756756756756,
+      "sim_core": 0.01148171391993602,
+      "sim_periph": 0.015121596272060112,
+      "sim_phon": 0.6698974647863982,
+      "api": 0.8641939617557396,
+      "lei": 0.003639882352124091,
+      "geo_km": 5711.059940452501,
+      "pair": "tur-khk",
+      "desc": "Turkish <-> Khalkha (Distant Turk-Mong)"
+    },
+    {
+      "sim_gram": 0.8104575163398693,
+      "sim_core": 0.034946039048524336,
+      "sim_periph": 0.010653055174341453,
+      "sim_phon": 0.618552591598653,
+      "api": 0.775511477291345,
+      "lei": -0.024292983874182883,
+      "geo_km": 1938.9945111707511,
+      "pair": "khk-evn",
+      "desc": "Khalkha <-> Evenki (Neighbor Mong-Tung)"
+    },
+    {
+      "sim_gram": 0.8051282051282052,
+      "sim_core": 0.014095194087184626,
+      "sim_periph": 0.005745520045989383,
+      "sim_phon": 0.7701818981178126,
+      "api": 0.7910330110410205,
+      "lei": -0.008349674041195243,
+      "geo_km": 7563.196699198846,
+      "pair": "tur-gld",
+      "desc": "Turkish <-> Nanai (Distant Turk-Tung)"
+    },
+    {
+      "sim_gram": 0.8306010928961749,
+      "sim_core": -0.020583844193144296,
+      "sim_periph": 0.014993434230500924,
+      "sim_phon": 0.8415697371603592,
+      "api": 0.8511849370893192,
+      "lei": 0.03557727842364522,
+      "geo_km": 686.2646759495957,
+      "pair": "kor-jpn",
+      "desc": "Korean <-> Japanese"
+    },
+    {
+      "sim_gram": 0.7921348314606742,
+      "sim_core": 0.00026852595967885584,
+      "sim_periph": 0.006273583115261272,
+      "sim_phon": 0.5855875010908925,
+      "api": 0.7918663055009953,
+      "lei": 0.006005057155582416,
+      "geo_km": 2126.697240561304,
+      "pair": "khk-kor",
+      "desc": "Khalkha <-> Korean (Transeurasian)"
+    },
+    {
+      "sim_gram": 0.764102564102564,
+      "sim_core": -0.0025709830280107315,
+      "sim_periph": 0.0011320060428584577,
+      "sim_phon": 0.535038612064902,
+      "api": 0.7666735471305748,
+      "lei": 0.0037029890708691893,
+      "geo_km": 5569.535101127378,
+      "pair": "tur-tam",
+      "desc": "Turkish <-> Tamil (SOV Control)"
+    },
+    {
+      "sim_gram": 0.7025641025641025,
+      "sim_core": 0.01359706070242761,
+      "sim_periph": -6.34987936423137e-05,
+      "sim_phon": 0.6713022173201899,
+      "api": 0.6889670418616749,
+      "lei": -0.013660559496069924,
+      "geo_km": 8048.414934812516,
+      "pair": "eng-cmn",
+      "desc": "English <-> Mandarin (Unrelated Outgroup)"
+    }
+  ],
+  "subsystem_summary": {
+    "Word_Order": {
+      "MicroAltaic": 0.9278499278499278,
+      "Transeurasian": 0.8979797979797981,
+      "MariTurkic": 0.8571428571428571,
+      "DravidianCtrl": 0.8813131313131313,
+      "Outgroup": 0.5737373737373737
+    },
+    "Boundness": {
+      "MicroAltaic": 0.8392832271681269,
+      "Transeurasian": 0.808084887883927,
+      "MariTurkic": 0.8660714285714286,
+      "DravidianCtrl": 0.8330141633750182,
+      "Outgroup": 0.6958924487881392
+    },
+    "Flexivity": {
+      "MicroAltaic": 0.9285044792481862,
+      "Transeurasian": 0.8813683651927358,
+      "MariTurkic": 0.962962962962963,
+      "DravidianCtrl": 0.836926434443597,
+      "Outgroup": 0.7639543108937358
+    },
+    "Gender_NounClass": {
+      "MicroAltaic": 0.9897959183673469,
+      "Transeurasian": 0.8857142857142858,
+      "MariTurkic": 1.0,
+      "DravidianCtrl": 0.8142857142857144,
+      "Outgroup": 0.8975274725274726
+    },
+    "Locus_of_Marking": {
+      "MicroAltaic": 0.8970763097328561,
+      "Transeurasian": 0.8271395480924655,
+      "MariTurkic": 0.9545454545454546,
+      "DravidianCtrl": 0.8852027549371002,
+      "Outgroup": 0.7117948286384006
+    }
+  },
+  "delta_results": [
+    {
+      "label": "Pure Genetic Clades",
+      "delta_gram": {
+        "n": 270,
+        "mean": 0.46037331880727894,
+        "ci_low": 0.4263029281444352,
+        "ci_high": 0.491234032538198
+      },
+      "delta_core": {
+        "n": 270,
+        "mean": 0.3141850101925596,
+        "ci_low": 0.28602599378324944,
+        "ci_high": 0.34520767652019485
+      }
+    },
+    {
+      "label": "Volga-Kama Sprachbund",
+      "delta_gram": {
+        "n": 24,
+        "mean": 0.46145800218310234,
+        "ci_low": 0.3358067924301949,
+        "ci_high": 0.5867146885608623
+      },
+      "delta_core": {
+        "n": 24,
+        "mean": 0.41534538004831306,
+        "ci_low": 0.29402140216020145,
+        "ci_high": 0.5355746505767243
+      }
+    },
+    {
+      "label": "Micro-Altaic + Outgroup",
+      "delta_gram": {
+        "n": 96,
+        "mean": 0.49666893942745366,
+        "ci_low": 0.4367192699082042,
+        "ci_high": 0.5545732311222659
+      },
+      "delta_core": {
+        "n": 96,
+        "mean": 0.44366759921415005,
+        "ci_low": 0.38613881867300204,
+        "ci_high": 0.49292456211890057
+      }
+    },
+    {
+      "label": "Transeurasian + Outgroup",
+      "delta_gram": {
+        "n": 192,
+        "mean": 0.4364356309726624,
+        "ci_low": 0.3964138172426902,
+        "ci_high": 0.4795063245300819
+      },
+      "delta_core": {
+        "n": 192,
+        "mean": 0.41258572060289006,
+        "ci_low": 0.37373620895495663,
+        "ci_high": 0.4489025849837386
+      }
+    },
+    {
+      "label": "Siberian In-Law Web",
+      "delta_gram": {
+        "n": 70,
+        "mean": 0.395165497089216,
+        "ci_low": 0.32946022930459024,
+        "ci_high": 0.46207221514988067
+      },
+      "delta_core": {
+        "n": 70,
+        "mean": 0.4692563830799546,
+        "ci_low": 0.3906299983960939,
+        "ci_high": 0.5407919509312124
+      }
+    },
+    {
+      "label": "Dravidian SOV Control",
+      "delta_gram": {
+        "n": 192,
+        "mean": 0.4736352688000562,
+        "ci_low": 0.43079685452787775,
+        "ci_high": 0.5151131405662418
+      },
+      "delta_core": {
+        "n": 192,
+        "mean": 0.49193669630981335,
+        "ci_low": 0.45411404136154626,
+        "ci_high": 0.5309512458520047
+      }
+    }
+  ],
+  "mantel_results": [
+    {
+      "name": "Global: r(D_gram, log D_geo)",
+      "r": 0.3189076280253453,
+      "p": 0.001998001998001998,
+      "q_fdr": 0.003996003996003996
+    },
+    {
+      "name": "Global: r(D_gram, LDND_core | log D_geo)",
+      "r": 0.38348591515429753,
+      "p": 0.000999000999000999,
+      "q_fdr": 0.002997002997002997
+    },
+    {
+      "name": "Global: r(D_gram, D_phon | log D_geo)",
+      "r": 0.08884299780719052,
+      "p": 0.34865134865134867,
+      "q_fdr": 0.3803469258014713
+    },
+    {
+      "name": "Global: r(LDND_periph, log D_geo | LDND_core)",
+      "r": 0.23482137525435298,
+      "p": 0.001998001998001998,
+      "q_fdr": 0.003996003996003996
+    },
+    {
+      "name": "Micro-Altaic vs Outgroups: Sim_gram | (log D_geo, SameFam)",
+      "r": 0.913693856126041,
+      "p": 0.000999000999000999,
+      "q_fdr": 0.002997002997002997
+    },
+    {
+      "name": "Micro-Altaic vs Outgroups: Sim_core | (log D_geo, SameFam)",
+      "r": 0.35654428820669326,
+      "p": 0.005994005994005994,
+      "q_fdr": 0.008991008991008992
+    },
+    {
+      "name": "Micro-Altaic vs Outgroups: Sim_periph | (log D_geo, SameFam)",
+      "r": 0.4398418876645236,
+      "p": 0.002997002997002997,
+      "q_fdr": 0.00513771942343371
+    },
+    {
+      "name": "Transeurasian vs Outgroups: Sim_gram | (log D_geo, SameFam)",
+      "r": 0.7666757980807175,
+      "p": 0.000999000999000999,
+      "q_fdr": 0.002997002997002997
+    },
+    {
+      "name": "Transeurasian vs Outgroups: Sim_core | (log D_geo, SameFam)",
+      "r": -0.04996728935398127,
+      "p": 0.7232767232767233,
+      "q_fdr": 0.7232767232767233
+    },
+    {
+      "name": "Micro-Altaic vs Dravidian SOV: Sim_gram | (log D_geo, SameFam)",
+      "r": 0.5933794580771361,
+      "p": 0.01898101898101898,
+      "q_fdr": 0.025308025308025308
+    },
+    {
+      "name": "Micro-Altaic vs Dravidian SOV: Sim_core | (log D_geo, SameFam)",
+      "r": 0.5645146458177231,
+      "p": 0.000999000999000999,
+      "q_fdr": 0.002997002997002997
+    },
+    {
+      "name": "Mari-Turkic vs Mari-Outgroup: Sim_gram | (log D_geo)",
+      "r": 0.8547956864284317,
+      "p": 0.024975024975024976,
+      "q_fdr": 0.029970029970029972
+    }
+  ],
+  "top_features": [
+    {
+      "id": "GB074",
+      "name": "Are there prepositions?",
+      "diff": 1.0,
+      "r12": 0.0,
+      "ie_sin": 1.0,
+      "mrj": "0",
+      "sib": 0.3333333333333333,
+      "drav": 0.0
+    },
+    {
+      "id": "GB075",
+      "name": "Are there postpositions?",
+      "diff": 1.0,
+      "r12": 1.0,
+      "ie_sin": 0.0,
+      "mrj": "1",
+      "sib": 1.0,
+      "drav": 1.0
+    },
+    {
+      "id": "GB115",
+      "name": "Is there a phonologically bound reciprocal marker on the verb?",
+      "diff": 0.9166666666666666,
+      "r12": 0.9166666666666666,
+      "ie_sin": 0.0,
+      "mrj": "?",
+      "sib": 1.0,
+      "drav": 0.0
+    },
+    {
+      "id": "GB046",
+      "name": "Is there an associative plural marker for nouns?",
+      "diff": 0.8888888888888888,
+      "r12": 0.8888888888888888,
+      "ie_sin": 0.0,
+      "mrj": "0",
+      "sib": 0.6666666666666666,
+      "drav": 0.0
+    },
+    {
+      "id": "GB519",
+      "name": "Can mood be marked by a non-inflecting word (\"auxiliary particle\")?",
+      "diff": 0.8181818181818181,
+      "r12": 0.18181818181818182,
+      "ie_sin": 1.0,
+      "mrj": "?",
+      "sib": 0.6666666666666666,
+      "drav": 0.5
+    },
+    {
+      "id": "GB072",
+      "name": "Are there morphological cases for oblique non-pronominal NPs (i.e. not S/A/P)?",
+      "diff": 0.75,
+      "r12": 1.0,
+      "ie_sin": 0.25,
+      "mrj": "1",
+      "sib": 1.0,
+      "drav": 1.0
+    },
+    {
+      "id": "GB132",
+      "name": "Is a pragmatically unmarked constituent order verb-medial for transitive clauses?",
+      "diff": 0.75,
+      "r12": 0.0,
+      "ie_sin": 0.75,
+      "mrj": "1",
+      "sib": 0.0,
+      "drav": 0.0
+    },
+    {
+      "id": "GB138",
+      "name": "Can standard negation be marked clause-initially?",
+      "diff": 0.75,
+      "r12": 0.0,
+      "ie_sin": 0.75,
+      "mrj": "1",
+      "sib": 0.0,
+      "drav": 0.0
+    },
+    {
+      "id": "GB150",
+      "name": "Is there clause chaining?",
+      "diff": 0.75,
+      "r12": 1.0,
+      "ie_sin": 0.25,
+      "mrj": "1",
+      "sib": 0.5,
+      "drav": 1.0
+    },
+    {
+      "id": "GB155",
+      "name": "Are causatives formed by affixes or clitics on verbs?",
+      "diff": 0.75,
+      "r12": 1.0,
+      "ie_sin": 0.25,
+      "mrj": "1",
+      "sib": 1.0,
+      "drav": 1.0
+    },
+    {
+      "id": "GB302",
+      "name": "Is there a phonologically free passive marker (\"particle\" or \"auxiliary\")?",
+      "diff": 0.75,
+      "r12": 0.0,
+      "ie_sin": 0.75,
+      "mrj": "0",
+      "sib": 0.0,
+      "drav": 0.5
+    },
+    {
+      "id": "GB328",
+      "name": "Can the relative clause precede the noun?",
+      "diff": 0.75,
+      "r12": 1.0,
+      "ie_sin": 0.25,
+      "mrj": "1",
+      "sib": 1.0,
+      "drav": 1.0
+    },
+    {
+      "id": "GB257",
+      "name": "Can polar interrogation be marked by intonation only?",
+      "diff": 0.6666666666666667,
+      "r12": 0.3333333333333333,
+      "ie_sin": 1.0,
+      "mrj": "?",
+      "sib": 0.6666666666666666,
+      "drav": 0.0
+    },
+    {
+      "id": "GB327",
+      "name": "Can the relative clause follow the noun?",
+      "diff": 0.6666666666666666,
+      "r12": 0.08333333333333333,
+      "ie_sin": 0.75,
+      "mrj": "?",
+      "sib": 0.6666666666666666,
+      "drav": 0.0
+    },
+    {
+      "id": "GB188",
+      "name": "Is there any productive augmentative marking on the noun (exclude marking by system of nominal classification only)?",
+      "diff": 0.65,
+      "r12": 0.1,
+      "ie_sin": 0.75,
+      "mrj": "0",
+      "sib": 0.6666666666666666,
+      "drav": 0.0
+    }
+  ]
+}

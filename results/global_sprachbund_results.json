@@ -1,0 +1,1052 @@
+{
+  "metadata": {
+    "cohort_size": 84,
+    "min_grambank": 99,
+    "max_grambank": 195,
+    "min_gb_overlap": 70,
+    "min_asjp40": 20,
+    "max_asjp40": 40,
+    "asjp_fallbacks": 0,
+    "asjp_ipa_tokens": 134,
+    "attestation": "probabilistic_structural",
+    "sha256": "c17b85dc2cdbfe692e3e18adeb117684fcb202a785568deb91b3b28599882061"
+  },
+  "atlas_rows": [
+    {
+      "group": "Global Unrelated Null",
+      "n_pairs": 2164,
+      "sim_gram_mean": 0.6518177762578812,
+      "sim_gram_sd": 0.06011920075034418,
+      "sim_asjp40_mean": 0.004268836993732799,
+      "sim_asjp40_sd": 0.022073474734948403,
+      "api_mean": 0.6475489392641484,
+      "gram_z_vs_null": 0.0,
+      "geo_km_mean": 8450.091258745282,
+      "subsystems": {
+        "Word_Order": 0.5695131937276114,
+        "Boundness": 0.6218374721524499,
+        "Flexivity": 0.7125948148142301,
+        "Gender_NounClass": 0.7443708555769555,
+        "Locus_of_Marking": 0.6377460350200602
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "All Confirmed Genetic Families",
+      "n_pairs": 285,
+      "sim_gram_mean": 0.7535807232726641,
+      "sim_gram_sd": 0.07206896388545847,
+      "sim_asjp40_mean": 0.11989510039299887,
+      "sim_asjp40_sd": 0.14825742790805493,
+      "api_mean": 0.6336856228796652,
+      "gram_z_vs_null": 1.6926862923107033,
+      "geo_km_mean": 2324.702290965553,
+      "subsystems": {
+        "Word_Order": 0.7180596693754588,
+        "Boundness": 0.7661583113791524,
+        "Flexivity": 0.7475612617163534,
+        "Gender_NounClass": 0.7696096885570569,
+        "Locus_of_Marking": 0.7748869083141441
+      },
+      "delta_gram": 0.4045490512603278,
+      "delta_asjp40": 0.3608019341816909
+    },
+    {
+      "group": "Genetic: Turkic",
+      "n_pairs": 15,
+      "sim_gram_mean": 0.8781342727519496,
+      "sim_gram_sd": 0.034131340765348545,
+      "sim_asjp40_mean": 0.27854901343313393,
+      "sim_asjp40_sd": 0.15824618985675887,
+      "api_mean": 0.5995852593188155,
+      "gram_z_vs_null": 3.7644628283381283,
+      "geo_km_mean": 2809.8468259928723,
+      "subsystems": {
+        "Word_Order": 0.9077441077441077,
+        "Boundness": 0.9054757866968154,
+        "Flexivity": 0.9583625730994153,
+        "Gender_NounClass": 0.9761904761904762,
+        "Locus_of_Marking": 0.9639468690702089
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "Genetic: Uralic",
+      "n_pairs": 21,
+      "sim_gram_mean": 0.820757502295894,
+      "sim_gram_sd": 0.04602519962230395,
+      "sim_asjp40_mean": 0.1549468514330877,
+      "sim_asjp40_sd": 0.10937669415773693,
+      "api_mean": 0.6658106508628064,
+      "gram_z_vs_null": 2.8100793744674926,
+      "geo_km_mean": 1488.8507134787826,
+      "subsystems": {
+        "Word_Order": 0.7213907785336358,
+        "Boundness": 0.8594693227369538,
+        "Flexivity": 0.9283322673798862,
+        "Gender_NounClass": 1.0,
+        "Locus_of_Marking": 0.8810176751353224
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "Genetic: IE Within-Branch",
+      "n_pairs": 21,
+      "sim_gram_mean": 0.7863203515595817,
+      "sim_gram_sd": 0.06654001998371613,
+      "sim_asjp40_mean": 0.42334124866346345,
+      "sim_asjp40_sd": 0.15785240468641556,
+      "api_mean": 0.36297910289611834,
+      "gram_z_vs_null": 2.2372648608594567,
+      "geo_km_mean": 1212.0149427007411,
+      "subsystems": {
+        "Word_Order": 0.8566206280491995,
+        "Boundness": 0.8103561994658932,
+        "Flexivity": 0.7754204076043157,
+        "Gender_NounClass": 0.847985347985348,
+        "Locus_of_Marking": 0.848549622683873
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "Genetic: IE Cross-Branch (Non-Balkan)",
+      "n_pairs": 156,
+      "sim_gram_mean": 0.7186258964133097,
+      "sim_gram_sd": 0.04391619127017748,
+      "sim_asjp40_mean": 0.056332253316849525,
+      "sim_asjp40_sd": 0.03849042247789312,
+      "api_mean": 0.6622936430964601,
+      "gram_z_vs_null": 1.111260950272131,
+      "geo_km_mean": 3245.644695603442,
+      "subsystems": {
+        "Word_Order": 0.6486050986050986,
+        "Boundness": 0.7328234507633059,
+        "Flexivity": 0.6636258284117046,
+        "Gender_NounClass": 0.682140509063586,
+        "Locus_of_Marking": 0.7246319267518272
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "Genetic: Dravidian",
+      "n_pairs": 3,
+      "sim_gram_mean": 0.8441422060079461,
+      "sim_gram_sd": 0.001446807144867791,
+      "sim_asjp40_mean": 0.49581780646827395,
+      "sim_asjp40_sd": 0.09751211070514919,
+      "api_mean": 0.3483243995396723,
+      "gram_z_vs_null": 3.199051673170553,
+      "geo_km_mean": 382.80611421631585,
+      "subsystems": {
+        "Word_Order": 0.8787878787878788,
+        "Boundness": 0.8731329690346085,
+        "Flexivity": 0.928395061728395,
+        "Gender_NounClass": 0.9523809523809524,
+        "Locus_of_Marking": 0.9215686274509803
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "Genetic: Mayan",
+      "n_pairs": 3,
+      "sim_gram_mean": 0.7709057087244684,
+      "sim_gram_sd": 0.02874155286371845,
+      "sim_asjp40_mean": 0.17989397006276445,
+      "sim_asjp40_sd": 0.06192764206620081,
+      "api_mean": 0.5910117386617039,
+      "gram_z_vs_null": 1.9808635341165184,
+      "geo_km_mean": 853.1690548283796,
+      "subsystems": {
+        "Word_Order": 0.7666666666666666,
+        "Boundness": 0.7739243845686422,
+        "Flexivity": 0.8697435897435897,
+        "Gender_NounClass": 1.0,
+        "Locus_of_Marking": 0.704321540528437
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "SB: Volga-Kama (Uralic <-> Turkic)",
+      "n_pairs": 9,
+      "sim_gram_mean": 0.8109399654602448,
+      "sim_gram_sd": 0.04811016392524318,
+      "sim_asjp40_mean": -0.004527951328349205,
+      "sim_asjp40_sd": 0.024080938401307758,
+      "api_mean": 0.815467916788594,
+      "gram_z_vs_null": 2.6467781876067717,
+      "geo_km_mean": 668.2383575119212,
+      "subsystems": {
+        "Word_Order": 0.6972743306076639,
+        "Boundness": 0.823066671288852,
+        "Flexivity": 0.9562919644790989,
+        "Gender_NounClass": 1.0,
+        "Locus_of_Marking": 0.931890696976086
+      },
+      "delta_gram": 0.39351811576839446,
+      "delta_asjp40": 0.1738980773649744
+    },
+    {
+      "group": "SB: Balkan (Turkish <-> Balkan IE)",
+      "n_pairs": 6,
+      "sim_gram_mean": 0.6509550512992315,
+      "sim_gram_sd": 0.03557910012741154,
+      "sim_asjp40_mean": 0.022947151656825204,
+      "sim_asjp40_sd": 0.028601865439672868,
+      "api_mean": 0.6280078996424062,
+      "gram_z_vs_null": -0.01435023998792528,
+      "geo_km_mean": 1024.7959676417108,
+      "subsystems": {
+        "Word_Order": 0.4134199134199134,
+        "Boundness": 0.6887888185202574,
+        "Flexivity": 0.5594082588335461,
+        "Gender_NounClass": 0.49999999999999994,
+        "Locus_of_Marking": 0.6421568627450981
+      },
+      "delta_gram": 0.17438423379371365,
+      "delta_asjp40": 0.39602749950473226
+    },
+    {
+      "group": "Balkan Cross-Branch IE",
+      "n_pairs": 13,
+      "sim_gram_mean": 0.8064344678467115,
+      "sim_gram_sd": 0.03765934572260244,
+      "sim_asjp40_mean": 0.05398007983314996,
+      "sim_asjp40_sd": 0.03682274083506788,
+      "api_mean": 0.7524543880135616,
+      "gram_z_vs_null": 2.571835447894658,
+      "geo_km_mean": 310.9016646180343,
+      "subsystems": {
+        "Word_Order": 0.8121878121878121,
+        "Boundness": 0.8000148418174651,
+        "Flexivity": 0.7711948430781324,
+        "Gender_NounClass": 0.8296703296703297,
+        "Locus_of_Marking": 0.8257918552036199
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "SB: South Asia (IA/Drav/Munda/Bsk)",
+      "n_pairs": 36,
+      "sim_gram_mean": 0.7159804824515654,
+      "sim_gram_sd": 0.04149770356896436,
+      "sim_asjp40_mean": 0.03426363143220643,
+      "sim_asjp40_sd": 0.027787221201822428,
+      "api_mean": 0.681716851019359,
+      "gram_z_vs_null": 1.0672581370489513,
+      "geo_km_mean": 1505.0751594629376,
+      "subsystems": {
+        "Word_Order": 0.7795314253647586,
+        "Boundness": 0.7115013372663336,
+        "Flexivity": 0.6947246516786747,
+        "Gender_NounClass": 0.7438616938616938,
+        "Locus_of_Marking": 0.7315611452960072
+      },
+      "delta_gram": 0.3912012548404992,
+      "delta_asjp40": 0.23370178358490404
+    },
+    {
+      "group": "SB: MSEA (ST/AA/TK/HM)",
+      "n_pairs": 53,
+      "sim_gram_mean": 0.8082677689315265,
+      "sim_gram_sd": 0.08577525579496764,
+      "sim_asjp40_mean": 0.014432006655352145,
+      "sim_asjp40_sd": 0.03199907224182917,
+      "api_mean": 0.7938357622761744,
+      "gram_z_vs_null": 2.6023298833151847,
+      "geo_km_mean": 1226.1234224964603,
+      "subsystems": {
+        "Word_Order": 0.8149820305480681,
+        "Boundness": 0.8583694969343654,
+        "Flexivity": 0.921653511694271,
+        "Gender_NounClass": 0.929898403483309,
+        "Locus_of_Marking": 0.9322755052810737
+      },
+      "delta_gram": 0.415053065793159,
+      "delta_asjp40": 0.42466059424684083
+    },
+    {
+      "group": "SB: Mesoamerica (5 Families)",
+      "n_pairs": 38,
+      "sim_gram_mean": 0.6924580796086381,
+      "sim_gram_sd": 0.05205573815293207,
+      "sim_asjp40_mean": 0.011542613073483416,
+      "sim_asjp40_sd": 0.03028326194576529,
+      "api_mean": 0.6809154665351546,
+      "gram_z_vs_null": 0.6759954031911228,
+      "geo_km_mean": 632.2028643931548,
+      "subsystems": {
+        "Word_Order": 0.7043356497303866,
+        "Boundness": 0.6915762089083228,
+        "Flexivity": 0.7514164405812003,
+        "Gender_NounClass": 0.8756681914576651,
+        "Locus_of_Marking": 0.7031358928931524
+      },
+      "delta_gram": 0.42434473110365417,
+      "delta_asjp40": 0.41029064691746436
+    },
+    {
+      "group": "SB: Ethiopia (AA/Omotic/Gumuz)",
+      "n_pairs": 13,
+      "sim_gram_mean": 0.7086000645260436,
+      "sim_gram_sd": 0.05875900815891054,
+      "sim_asjp40_mean": 0.02866567607324684,
+      "sim_asjp40_sd": 0.03106264285377347,
+      "api_mean": 0.6799343884527966,
+      "gram_z_vs_null": 0.9444950624670002,
+      "geo_km_mean": 445.40336472670117,
+      "subsystems": {
+        "Word_Order": 0.7319347319347318,
+        "Boundness": 0.6824256414720793,
+        "Flexivity": 0.7180113333959489,
+        "Gender_NounClass": 0.7142857142857143,
+        "Locus_of_Marking": 0.7016164663223488
+      },
+      "delta_gram": 0.4680897408378555,
+      "delta_asjp40": 0.4817819099244677
+    },
+    {
+      "group": "Ethiopia Cross-Branch (Sem <-> Cush)",
+      "n_pairs": 8,
+      "sim_gram_mean": 0.7287257807657621,
+      "sim_gram_sd": 0.026509766918777294,
+      "sim_asjp40_mean": 0.033542886319358214,
+      "sim_asjp40_sd": 0.022071619943176555,
+      "api_mean": 0.6951828944464038,
+      "gram_z_vs_null": 1.27925859871716,
+      "geo_km_mean": 321.0381514388385,
+      "subsystems": {
+        "Word_Order": 0.8446969696969697,
+        "Boundness": 0.6888746307595961,
+        "Flexivity": 0.7336538461538462,
+        "Gender_NounClass": 0.6607142857142857,
+        "Locus_of_Marking": 0.6769409784115666
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "SB: Caucasus (4 Families)",
+      "n_pairs": 28,
+      "sim_gram_mean": 0.6928657477723937,
+      "sim_gram_sd": 0.04065077197440472,
+      "sim_asjp40_mean": 0.0008187670557463658,
+      "sim_asjp40_sd": 0.0202786434070616,
+      "api_mean": 0.6920469807166472,
+      "gram_z_vs_null": 0.6827764009200931,
+      "geo_km_mean": 289.579508737613,
+      "subsystems": {
+        "Word_Order": 0.6616161616161619,
+        "Boundness": 0.6787014156553316,
+        "Flexivity": 0.6888980942726393,
+        "Gender_NounClass": 0.7667124542124542,
+        "Locus_of_Marking": 0.6613957046493811
+      },
+      "delta_gram": 0.45125807956322683,
+      "delta_asjp40": 0.47456458237534255
+    },
+    {
+      "group": "SB: SAE (hun/eus <-> Core SAE)",
+      "n_pairs": 15,
+      "sim_gram_mean": 0.6549860257086412,
+      "sim_gram_sd": 0.041777308738290345,
+      "sim_asjp40_mean": 0.009190843937038885,
+      "sim_asjp40_sd": 0.02267348725773935,
+      "api_mean": 0.6457951817716021,
+      "gram_z_vs_null": 0.05269946059191179,
+      "geo_km_mean": 1221.2999567534273,
+      "subsystems": {
+        "Word_Order": 0.46904040404040404,
+        "Boundness": 0.6347997687735738,
+        "Flexivity": 0.6243489630845951,
+        "Gender_NounClass": 0.5963369963369963,
+        "Locus_of_Marking": 0.5718100118835412
+      },
+      "delta_gram": 0.2852857694360262,
+      "delta_asjp40": 0.31906366051926077
+    },
+    {
+      "group": "Micro-Altaic Cross-Family (All)",
+      "n_pairs": 28,
+      "sim_gram_mean": 0.8391814474771371,
+      "sim_gram_sd": 0.02595531257828964,
+      "sim_asjp40_mean": 0.018249003953329256,
+      "sim_asjp40_sd": 0.030449295065090077,
+      "api_mean": 0.8209324435238078,
+      "gram_z_vs_null": 3.1165362959051524,
+      "geo_km_mean": 3422.454180609413,
+      "subsystems": {
+        "Word_Order": 0.9278499278499278,
+        "Boundness": 0.8392832271681269,
+        "Flexivity": 0.9285044792481862,
+        "Gender_NounClass": 0.9897959183673469,
+        "Locus_of_Marking": 0.8970763097328561
+      },
+      "delta_gram": 0.44164055064748525,
+      "delta_asjp40": 0.23733430731662622
+    },
+    {
+      "group": "Micro-Altaic: Turkic <-> Mongolic",
+      "n_pairs": 12,
+      "sim_gram_mean": 0.8551454545749384,
+      "sim_gram_sd": 0.0198356822010873,
+      "sim_asjp40_mean": 0.0046428860305291935,
+      "sim_asjp40_sd": 0.030851381252715335,
+      "api_mean": 0.8505025685444094,
+      "gram_z_vs_null": 3.382075539583636,
+      "geo_km_mean": 2851.08947719195,
+      "subsystems": {
+        "Word_Order": 0.9528619528619529,
+        "Boundness": 0.8501461988304094,
+        "Flexivity": 0.9300788202390033,
+        "Gender_NounClass": 0.9880952380952381,
+        "Locus_of_Marking": 0.9082763115021179
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "Micro-Altaic: Mongolic <-> Tungusic",
+      "n_pairs": 4,
+      "sim_gram_mean": 0.8219112983818866,
+      "sim_gram_sd": 0.027760026138731825,
+      "sim_asjp40_mean": 0.058855243024889675,
+      "sim_asjp40_sd": 0.01843960427481788,
+      "api_mean": 0.7630560553569969,
+      "gram_z_vs_null": 2.829271181271179,
+      "geo_km_mean": 3402.3303394002533,
+      "subsystems": {
+        "Word_Order": 0.9444444444444444,
+        "Boundness": 0.7917253108139808,
+        "Flexivity": 0.9057861220904699,
+        "Gender_NounClass": 1.0,
+        "Locus_of_Marking": 0.8411680911680912
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "Micro-Altaic: Turkic <-> Tungusic",
+      "n_pairs": 12,
+      "sim_gram_mean": 0.8289741567444192,
+      "sim_gram_sd": 0.023448137302207753,
+      "sim_asjp40_mean": 0.01831970885227584,
+      "sim_asjp40_sd": 0.020728378568381316,
+      "api_mean": 0.8106544478921434,
+      "gram_z_vs_null": 2.9467520904379922,
+      "geo_km_mean": 4000.526831096596,
+      "subsystems": {
+        "Word_Order": 0.8973063973063974,
+        "Boundness": 0.8442728942905596,
+        "Flexivity": 0.9345029239766083,
+        "Gender_NounClass": 0.9880952380952381,
+        "Locus_of_Marking": 0.9045123808185163
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    },
+    {
+      "group": "Transeurasian (Core <-> kor/jpn)",
+      "n_pairs": 20,
+      "sim_gram_mean": 0.7745220991529994,
+      "sim_gram_sd": 0.024877931308935706,
+      "sim_asjp40_mean": 0.003031138568858027,
+      "sim_asjp40_sd": 0.015734211898594662,
+      "api_mean": 0.7714909605841413,
+      "gram_z_vs_null": 2.0410172018864663,
+      "geo_km_mean": 4955.79619915027,
+      "subsystems": {
+        "Word_Order": 0.8979797979797981,
+        "Boundness": 0.808084887883927,
+        "Flexivity": 0.8813683651927358,
+        "Gender_NounClass": 0.8857142857142858,
+        "Locus_of_Marking": 0.8271395480924655
+      },
+      "delta_gram": 0.41893900707805753,
+      "delta_asjp40": 0.28628352797566103
+    },
+    {
+      "group": "Korean <-> Japanese",
+      "n_pairs": 1,
+      "sim_gram_mean": 0.8306010928961749,
+      "sim_gram_sd": 0.0,
+      "sim_asjp40_mean": 0.018700746395737378,
+      "sim_asjp40_sd": 0.0,
+      "api_mean": 0.8119003465004375,
+      "gram_z_vs_null": 2.9738139297746766,
+      "geo_km_mean": 686.2646759495957,
+      "subsystems": {
+        "Word_Order": 1.0,
+        "Boundness": 0.8360655737704918,
+        "Flexivity": 0.9583333333333334,
+        "Gender_NounClass": 0.7857142857142857,
+        "Locus_of_Marking": 0.84375
+      },
+      "delta_gram": null,
+      "delta_asjp40": null
+    }
+  ],
+  "logo_summary": {
+    "log_macro_f1": 0.5569172036455509,
+    "log_macro_auroc": 0.8206270741087217,
+    "gnb_macro_f1": 0.5152678777256571,
+    "gnb_macro_auroc": 0.770891705660916
+  },
+  "classifier_rows": [
+    {
+      "group": "LOGO-HeldOut SB: VolgaKama",
+      "n": 9,
+      "log_p_unrelated": 0.19189856088738702,
+      "log_p_sprachbund": 0.7038315975803133,
+      "log_p_genetic": 0.1042698415322996,
+      "gnb_p_unrelated": 0.0031341475534716976,
+      "gnb_p_sprachbund": 0.8115229134574702,
+      "gnb_p_genetic": 0.18534293898905801,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 100.0
+    },
+    {
+      "group": "LOGO-HeldOut SB: Balkan",
+      "n": 6,
+      "log_p_unrelated": 0.3224109416405631,
+      "log_p_sprachbund": 0.20335995712346855,
+      "log_p_genetic": 0.47422910123596845,
+      "gnb_p_unrelated": 0.9546010199430192,
+      "gnb_p_sprachbund": 0.032920541617394904,
+      "gnb_p_genetic": 0.012478438439586232,
+      "log_modal_class": "Genetic",
+      "log_modal_pct": 66.66666666666666
+    },
+    {
+      "group": "LOGO-HeldOut SB: SouthAsia",
+      "n": 36,
+      "log_p_unrelated": 0.2046355237806703,
+      "log_p_sprachbund": 0.36872806987094003,
+      "log_p_genetic": 0.4266364063483896,
+      "gnb_p_unrelated": 0.29316361051407613,
+      "gnb_p_sprachbund": 0.4264678120252023,
+      "gnb_p_genetic": 0.28036857746072164,
+      "log_modal_class": "Genetic",
+      "log_modal_pct": 50.0
+    },
+    {
+      "group": "LOGO-HeldOut SB: MSEA",
+      "n": 53,
+      "log_p_unrelated": 0.1865379511569245,
+      "log_p_sprachbund": 0.39715216937305864,
+      "log_p_genetic": 0.4163098794700169,
+      "gnb_p_unrelated": 0.11581089085749172,
+      "gnb_p_sprachbund": 0.09127747490399071,
+      "gnb_p_genetic": 0.7929116342385175,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 41.509433962264154
+    },
+    {
+      "group": "LOGO-HeldOut SB: Mesoamerica",
+      "n": 38,
+      "log_p_unrelated": 0.44539187216110115,
+      "log_p_sprachbund": 0.40416578215114063,
+      "log_p_genetic": 0.1504423456877583,
+      "gnb_p_unrelated": 0.516544404586765,
+      "gnb_p_sprachbund": 0.3628920496260644,
+      "gnb_p_genetic": 0.12056354578717066,
+      "log_modal_class": "Unrelated",
+      "log_modal_pct": 47.368421052631575
+    },
+    {
+      "group": "LOGO-HeldOut SB: Ethiopia",
+      "n": 13,
+      "log_p_unrelated": 0.29856977731176093,
+      "log_p_sprachbund": 0.35644197897438,
+      "log_p_genetic": 0.344988243713859,
+      "gnb_p_unrelated": 0.4910606184164614,
+      "gnb_p_sprachbund": 0.3568582607417886,
+      "gnb_p_genetic": 0.15208112084174977,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 38.46153846153847
+    },
+    {
+      "group": "LOGO-HeldOut SB: Caucasus",
+      "n": 28,
+      "log_p_unrelated": 0.4825068448033211,
+      "log_p_sprachbund": 0.3994330416606923,
+      "log_p_genetic": 0.11806011353598651,
+      "gnb_p_unrelated": 0.5926329742523612,
+      "gnb_p_sprachbund": 0.3330607023755288,
+      "gnb_p_genetic": 0.0743063233721102,
+      "log_modal_class": "Unrelated",
+      "log_modal_pct": 60.71428571428571
+    },
+    {
+      "group": "LOGO-HeldOut SB: SAE",
+      "n": 15,
+      "log_p_unrelated": 0.5874885518283712,
+      "log_p_sprachbund": 0.20536280842786123,
+      "log_p_genetic": 0.20714863974376754,
+      "gnb_p_unrelated": 0.8786605034748828,
+      "gnb_p_sprachbund": 0.09064636759994062,
+      "gnb_p_genetic": 0.030693128925176654,
+      "log_modal_class": "Unrelated",
+      "log_modal_pct": 66.66666666666666
+    },
+    {
+      "group": "Target: Micro-Altaic (All)",
+      "n": 28,
+      "log_p_unrelated": 0.06571429847154676,
+      "log_p_sprachbund": 0.7222983958891376,
+      "log_p_genetic": 0.2119873056393157,
+      "gnb_p_unrelated": 3.0872704417501914e-05,
+      "gnb_p_sprachbund": 0.8457420904634799,
+      "gnb_p_genetic": 0.15422703683210232,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 85.71428571428571
+    },
+    {
+      "group": "Target: Turkic <-> Mongolic",
+      "n": 12,
+      "log_p_unrelated": 0.07176540682308456,
+      "log_p_sprachbund": 0.7710190053588591,
+      "log_p_genetic": 0.15721558781805625,
+      "gnb_p_unrelated": 4.4002447142356285e-06,
+      "gnb_p_sprachbund": 0.8482179143145302,
+      "gnb_p_genetic": 0.15177768544075568,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 91.66666666666666
+    },
+    {
+      "group": "Target: Mongolic <-> Tungusic",
+      "n": 4,
+      "log_p_unrelated": 0.03242809819458479,
+      "log_p_sprachbund": 0.5229965172382807,
+      "log_p_genetic": 0.4445753845671345,
+      "gnb_p_unrelated": 4.899751686565529e-05,
+      "gnb_p_sprachbund": 0.6896439529719556,
+      "gnb_p_genetic": 0.31030704951117827,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 50.0
+    },
+    {
+      "group": "Target: Turkic <-> Tungusic",
+      "n": 12,
+      "log_p_unrelated": 0.07075859021232965,
+      "log_p_sprachbund": 0.7400117459697017,
+      "log_p_genetic": 0.18922966381796877,
+      "gnb_p_unrelated": 5.130355997138376e-05,
+      "gnb_p_sprachbund": 0.895298979109605,
+      "gnb_p_genetic": 0.1046497173304237,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 91.66666666666666
+    },
+    {
+      "group": "Target: Transeurasian (Core-KJ)",
+      "n": 20,
+      "log_p_unrelated": 0.15612224415710324,
+      "log_p_sprachbund": 0.7378572018249561,
+      "log_p_genetic": 0.10602055401794082,
+      "gnb_p_unrelated": 0.005654927398014734,
+      "gnb_p_sprachbund": 0.8654228998561809,
+      "gnb_p_genetic": 0.12892217274580434,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 100.0
+    },
+    {
+      "group": "Target: Korean <-> Japanese",
+      "n": 1,
+      "log_p_unrelated": 0.06282684417823954,
+      "log_p_sprachbund": 0.6673648904886695,
+      "log_p_genetic": 0.26980826533309094,
+      "gnb_p_unrelated": 2.8382817490017798e-05,
+      "gnb_p_sprachbund": 0.8887688605879625,
+      "gnb_p_genetic": 0.11120275659454823,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 100.0
+    },
+    {
+      "group": "Cross-Branch: Balkan IE",
+      "n": 13,
+      "log_p_unrelated": 0.05504802553882945,
+      "log_p_sprachbund": 0.3783746616855889,
+      "log_p_genetic": 0.5665773127755818,
+      "gnb_p_unrelated": 0.019815034884478316,
+      "gnb_p_sprachbund": 0.5865446103717931,
+      "gnb_p_genetic": 0.39364035474372827,
+      "log_modal_class": "Genetic",
+      "log_modal_pct": 61.53846153846154
+    },
+    {
+      "group": "Cross-Branch: Non-Balkan IE",
+      "n": 156,
+      "log_p_unrelated": 0.12354145841283504,
+      "log_p_sprachbund": 0.26981019497499165,
+      "log_p_genetic": 0.6066483466121735,
+      "gnb_p_unrelated": 0.24974235662334904,
+      "gnb_p_sprachbund": 0.34835597857456924,
+      "gnb_p_genetic": 0.4019016648020817,
+      "log_modal_class": "Genetic",
+      "log_modal_pct": 70.51282051282051
+    },
+    {
+      "group": "Cross-Branch: Ethiopia Sem-Cush",
+      "n": 8,
+      "log_p_unrelated": 0.19585139276092486,
+      "log_p_sprachbund": 0.40447394555097144,
+      "log_p_genetic": 0.3996746616881037,
+      "gnb_p_unrelated": 0.29755402851808715,
+      "gnb_p_sprachbund": 0.5436706069729853,
+      "gnb_p_genetic": 0.1587753645089278,
+      "log_modal_class": "Sprachbund",
+      "log_modal_pct": 50.0
+    }
+  ],
+  "perm_rows": [
+    {
+      "group": "SB: Volga-Kama",
+      "d_gram": 0.15912218920236365,
+      "p_gram": 0.000999000999000999,
+      "d_lex": -0.008796788322082003,
+      "p_lex": 0.22377622377622378,
+      "q_gram": 0.0012487512487512488,
+      "q_lex": 0.3196803196803197
+    },
+    {
+      "group": "SB: Balkan (Turkish <-> Balkan IE)",
+      "d_gram": -0.0008627249586496966,
+      "p_gram": 0.9690309690309691,
+      "d_lex": 0.018678314663092405,
+      "p_lex": 0.04795204795204795,
+      "q_gram": 0.9690309690309691,
+      "q_lex": 0.07992007992007992
+    },
+    {
+      "group": "SB: South Asia",
+      "d_gram": 0.06416270619368425,
+      "p_gram": 0.000999000999000999,
+      "d_lex": 0.029994794438473634,
+      "p_lex": 0.000999000999000999,
+      "q_gram": 0.0012487512487512488,
+      "q_lex": 0.00333000333000333
+    },
+    {
+      "group": "SB: MSEA",
+      "d_gram": 0.15644999267364534,
+      "p_gram": 0.000999000999000999,
+      "d_lex": 0.010163169661619346,
+      "p_lex": 0.001998001998001998,
+      "q_gram": 0.0012487512487512488,
+      "q_lex": 0.004995004995004995
+    },
+    {
+      "group": "SB: Mesoamerica",
+      "d_gram": 0.04064030335075697,
+      "p_gram": 0.000999000999000999,
+      "d_lex": 0.007273776079750617,
+      "p_lex": 0.03896103896103896,
+      "q_gram": 0.0012487512487512488,
+      "q_lex": 0.07792207792207792
+    },
+    {
+      "group": "SB: Ethiopia (Cross-Fam)",
+      "d_gram": 0.05678228826816245,
+      "p_gram": 0.000999000999000999,
+      "d_lex": 0.02439683907951404,
+      "p_lex": 0.000999000999000999,
+      "q_gram": 0.0012487512487512488,
+      "q_lex": 0.00333000333000333
+    },
+    {
+      "group": "SB: Caucasus",
+      "d_gram": 0.04104797151451256,
+      "p_gram": 0.000999000999000999,
+      "d_lex": -0.0034500699379864334,
+      "p_lex": 0.41058941058941056,
+      "q_gram": 0.0012487512487512488,
+      "q_lex": 0.45621045621045614
+    },
+    {
+      "group": "SB: SAE",
+      "d_gram": 0.0031682494507599968,
+      "p_gram": 0.8241758241758241,
+      "d_lex": 0.004922006943306086,
+      "p_lex": 0.38961038961038963,
+      "q_gram": 0.9157509157509156,
+      "q_lex": 0.45621045621045614
+    },
+    {
+      "group": "Micro-Altaic Cross-Family",
+      "d_gram": 0.1873636712192559,
+      "p_gram": 0.000999000999000999,
+      "d_lex": 0.013980166959596457,
+      "p_lex": 0.000999000999000999,
+      "q_gram": 0.0012487512487512488,
+      "q_lex": 0.00333000333000333
+    },
+    {
+      "group": "Transeurasian (Core <-> kor/jpn)",
+      "d_gram": 0.12270432289511823,
+      "p_gram": 0.000999000999000999,
+      "d_lex": -0.0012376984248747718,
+      "p_lex": 0.7962037962037962,
+      "q_gram": 0.0012487512487512488,
+      "q_lex": 0.7962037962037962
+    }
+  ],
+  "balkan_vs_nonbalkan": {
+    "d_gram": 0.08780857143340182,
+    "p_gram": 0.000999000999000999,
+    "d_lex": -0.0023521734836995656,
+    "p_lex": 0.8251748251748252
+  },
+  "nel_zoom_rows": [
+    {
+      "group": "Genetic: Turkic (Within)",
+      "n": 15,
+      "sim_core": 0.2256224992730452,
+      "sim_periph": 0.12484633071972935,
+      "lei": -0.10077616855331586
+    },
+    {
+      "group": "Genetic: Finnic (Within)",
+      "n": 1,
+      "sim_core": 0.4073030273803334,
+      "sim_periph": 0.18848906671150545,
+      "lei": -0.21881396066882797
+    },
+    {
+      "group": "Genetic: Dravidian (Within)",
+      "n": 6,
+      "sim_core": 0.1593502760144682,
+      "sim_periph": 0.1043564278568115,
+      "lei": -0.05499384815765668
+    },
+    {
+      "group": "Sprachbund: Volga-Kama (Cross-Fam)",
+      "n": 9,
+      "sim_core": 0.01232954721547118,
+      "sim_periph": 0.028693945260012527,
+      "lei": 0.01636439804454135
+    },
+    {
+      "group": "Sprachbund: South Asia (Cross-Fam)",
+      "n": 14,
+      "sim_core": 0.02801254196109845,
+      "sim_periph": 0.024516800331921527,
+      "lei": -0.0034957416291769216
+    },
+    {
+      "group": "Sprachbund: Caucasus (Cross-Fam)",
+      "n": 15,
+      "sim_core": 0.003978846933829572,
+      "sim_periph": 0.007990321629114698,
+      "lei": 0.004011474695285126
+    },
+    {
+      "group": "Sprachbund: Balkan (tur <-> Balkan IE)",
+      "n": 5,
+      "sim_core": 0.01249946957198258,
+      "sim_periph": 0.021714666444334774,
+      "lei": 0.009215196872352194
+    },
+    {
+      "group": "Sprachbund: Balkan (Cross-Branch IE)",
+      "n": 10,
+      "sim_core": 0.08579464269583988,
+      "sim_periph": 0.0756572163872475,
+      "lei": -0.010137426308592379
+    },
+    {
+      "group": "Sprachbund: SAE (hun/eus <-> Core SAE)",
+      "n": 12,
+      "sim_core": 0.008866564487556905,
+      "sim_periph": 0.018962185132106523,
+      "lei": 0.010095620644549616
+    },
+    {
+      "group": "Contested: Micro-Altaic (Cross-Fam)",
+      "n": 28,
+      "sim_core": 0.015185999854419421,
+      "sim_periph": 0.020607305844966683,
+      "lei": 0.005421305990547263
+    },
+    {
+      "group": "Contested: Transeurasian (Core <-> kor/jpn)",
+      "n": 20,
+      "sim_core": 0.002354409265063673,
+      "sim_periph": 0.001296687119881601,
+      "lei": -0.0010577221451820717
+    }
+  ],
+  "delta_rows": [
+    {
+      "label": "Genetic Families",
+      "delta_gram": {
+        "n": 2000,
+        "mean": 0.4045490512603278,
+        "ci_low": 0.39191417215367363,
+        "ci_high": 0.4162753036882109
+      },
+      "delta_asjp40": {
+        "n": 2000,
+        "mean": 0.3608019341816909,
+        "ci_low": 0.3476336308136782,
+        "ci_high": 0.3733973731026288
+      }
+    },
+    {
+      "label": "Volga-Kama",
+      "delta_gram": {
+        "n": 72,
+        "mean": 0.39351811576839446,
+        "ci_low": 0.3322713489953786,
+        "ci_high": 0.454591985986706
+      },
+      "delta_asjp40": {
+        "n": 72,
+        "mean": 0.1738980773649744,
+        "ci_low": 0.13720800983574646,
+        "ci_high": 0.21145228878585656
+      }
+    },
+    {
+      "label": "Balkan",
+      "delta_gram": {
+        "n": 45,
+        "mean": 0.17438423379371365,
+        "ci_low": 0.1383381012794888,
+        "ci_high": 0.21378496671711403
+      },
+      "delta_asjp40": {
+        "n": 45,
+        "mean": 0.39602749950473226,
+        "ci_low": 0.3200461477283864,
+        "ci_high": 0.4855697976253112
+      }
+    },
+    {
+      "label": "South Asia",
+      "delta_gram": {
+        "n": 384,
+        "mean": 0.3912012548404992,
+        "ci_low": 0.36577323023608854,
+        "ci_high": 0.4200209008030211
+      },
+      "delta_asjp40": {
+        "n": 384,
+        "mean": 0.23370178358490404,
+        "ci_low": 0.21010045684420792,
+        "ci_high": 0.26079977473967686
+      }
+    },
+    {
+      "label": "MSEA (ST/AA/TK/HM)",
+      "delta_gram": {
+        "n": 642,
+        "mean": 0.415053065793159,
+        "ci_low": 0.39140127602979097,
+        "ci_high": 0.4389738868081287
+      },
+      "delta_asjp40": {
+        "n": 642,
+        "mean": 0.42466059424684083,
+        "ci_low": 0.4013952686685726,
+        "ci_high": 0.4462291715145363
+      }
+    },
+    {
+      "label": "Mesoamerica",
+      "delta_gram": {
+        "n": 354,
+        "mean": 0.42434473110365417,
+        "ci_low": 0.39635166404365746,
+        "ci_high": 0.4525571753354331
+      },
+      "delta_asjp40": {
+        "n": 354,
+        "mean": 0.41029064691746436,
+        "ci_low": 0.3821919133945118,
+        "ci_high": 0.4398735857732974
+      }
+    },
+    {
+      "label": "Ethiopia",
+      "delta_gram": {
+        "n": 108,
+        "mean": 0.4680897408378555,
+        "ci_low": 0.41787304761403077,
+        "ci_high": 0.5146092697327761
+      },
+      "delta_asjp40": {
+        "n": 108,
+        "mean": 0.4817819099244677,
+        "ci_low": 0.42748571508728517,
+        "ci_high": 0.5365092913716236
+      }
+    },
+    {
+      "label": "Caucasus (4 Families)",
+      "delta_gram": {
+        "n": 271,
+        "mean": 0.45125807956322683,
+        "ci_low": 0.4224886832758677,
+        "ci_high": 0.4838772411830298
+      },
+      "delta_asjp40": {
+        "n": 271,
+        "mean": 0.47456458237534255,
+        "ci_low": 0.44515168327986043,
+        "ci_high": 0.5058031097069112
+      }
+    },
+    {
+      "label": "SAE",
+      "delta_gram": {
+        "n": 147,
+        "mean": 0.2852857694360262,
+        "ci_low": 0.24796811273434669,
+        "ci_high": 0.3235037058914116
+      },
+      "delta_asjp40": {
+        "n": 147,
+        "mean": 0.31906366051926077,
+        "ci_low": 0.2734791890401975,
+        "ci_high": 0.3640093663620932
+      }
+    },
+    {
+      "label": "Micro-Altaic",
+      "delta_gram": {
+        "n": 400,
+        "mean": 0.44164055064748525,
+        "ci_low": 0.41592211399221984,
+        "ci_high": 0.46879643912859364
+      },
+      "delta_asjp40": {
+        "n": 400,
+        "mean": 0.23733430731662622,
+        "ci_low": 0.2146227646115429,
+        "ci_high": 0.2601885549099383
+      }
+    },
+    {
+      "label": "Transeurasian",
+      "delta_gram": {
+        "n": 800,
+        "mean": 0.41893900707805753,
+        "ci_low": 0.40037217375768136,
+        "ci_high": 0.43911863146276275
+      },
+      "delta_asjp40": {
+        "n": 800,
+        "mean": 0.28628352797566103,
+        "ci_low": 0.2673022735085297,
+        "ci_high": 0.3050841834987031
+      }
+    }
+  ]
+}
