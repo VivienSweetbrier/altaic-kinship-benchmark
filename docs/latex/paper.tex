@@ -16,6 +16,8 @@
 \usepackage{graphicx}
 \usepackage{tabularx}
 \usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt,parsep=1pt}
 
 \graphicspath{{../../figures/}{figures/}}
 
@@ -165,6 +167,7 @@ Together, these controls confirm that structural grammar readily crosses family 
 \begin{table*}[t]
 \centering
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrr}
 \toprule
 \textbf{Benchmark Group (96-Lang Cohort)} & \textbf{Pairs} & $\mathbf{Sim_{gram}}$ & $\mathbf{Sim_{asjp40}}$ & $\mathbf{API}$ & $\mathbf{SCR_{asjp40}}$ & $\mathbf{Z_{corr}}$ & \textbf{Geo (km)} \\
@@ -195,7 +198,7 @@ Korean $\leftrightarrow$ Japonic (All 5) & 5 & 0.867 & $-0.022$ & $+0.889$ & 5.0
 \quad Korean $\leftrightarrow$ Mainland Japanese & 1 & 0.831 & $+0.005$ & $+0.826$ & 7.50\% & $+0.48$ & 686 \\
 \quad Korean $\leftrightarrow$ Ryukyuan (4) & 4 & 0.876 & $-0.028$ & $+0.904$ & 4.41\% & $+0.01$ & 1,358 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Expanded 96-language global kinship atlas comparing the global unrelated null, confirmed genetic clades, canonical world \emph{Sprachbunds} (\emph{SB}), and contested Micro-Altaic / Transeurasian cross-family slices. ASJP-40 PMI-LexStat null ceiling $\tau = 0.515$ ($\le 1\%$ quantile; Louvain resolution $1.5$).}
 \label{tab:atlas96}
 \end{table*}
@@ -234,6 +237,7 @@ Standardized coefficients in Ablation~D confirm interpretable decision axes: $\m
 \begin{table*}[t]
 \centering
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrccc}
 \toprule
 \textbf{Held-Out Target (96-Lang Cohort)} & \textbf{Pairs} & \textbf{8-Feat P(SB) [95\% CI]} & \textbf{10-Feat P(SB) [95\% CI]} & \textbf{10-Feat P(Gen) [95\% CI]} \\
@@ -252,7 +256,7 @@ Korean $\leftrightarrow$ Japonic (All 5) & 5 & 0.588 [0.335, 0.868] & \textbf{0.
 Cross-Branch: Balkan IE & 13 & 0.447 [0.115, 0.724] & 0.480 [0.145, 0.734] & 0.431 [0.140, 0.826] \\
 Cross-Branch: Non-Balkan IE & 156 & 0.457 [0.286, 0.526] & 0.433 [0.264, 0.501] & 0.405 [0.309, 0.633] \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Node-cluster block bootstrap posteriors ($B=500$ resampled languages, 95\% CIs) for strictly held-out target cohorts under family-pair-balanced logistic models.}
 \label{tab:bootstrap}
 \end{table*}
@@ -269,7 +273,7 @@ Three findings stand out:
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{tightened_benchmark_diagnostics.png}
+\includegraphics[width=0.82\textwidth]{tightened_benchmark_diagnostics.png}
 \caption{Tightened 96-language benchmark diagnostics: (top/left) symmetric $6\times 6\times 6$ Micro-Altaic, Japonic, and global \emph{Sprachbund} distributions in Grambank vs.\ ASJP-40 space; node-cluster bootstrap posterior intervals ($B=500$); feature-ablation DFB-CV performance; and 42-language Eurasian NeighborNet split comparisons.}
 \label{fig:tightened}
 \end{figure*}
@@ -311,7 +315,7 @@ Every confirmed contact zone sits near zero or \emph{positive}: Volga-Kama $+1.4
 \textbf{Transeurasian} drops even further below the unrelated null ($\mathrm{SCR}_{\mathrm{core}} = 0.90\%$ vs.\ $1.59\%$ Null; $Z_{\mathrm{corr}} = +0.06$).
 Top recovered pairwise log-odds correspondences reinforce this contrast: established pairs such as Finnish--Estonian (\texttt{J\textasciitilde J} PMI $+4.00$, \texttt{R\textasciitilde R} $+3.48$, \texttt{P\textasciitilde P} $+3.41$) and Turkish--Chuvash (\texttt{N\textasciitilde N} $+3.00$, \texttt{P\textasciitilde P} $+2.50$, \texttt{T\textasciitilde C} $+2.37$) capture textbook reflexes alongside areal contact pairs such as Chuvash--Hill Mari (\texttt{P\textasciitilde P} $+2.99$, \texttt{M\textasciitilde M} $+2.98$, \texttt{W\textasciitilde F} $+2.41$).
 
-\subsection{Exact NeighborNet Split Reticulation and $Q$-Residuals}
+\subsection{Exact NeighborNet Split Reticulation and \texorpdfstring{$Q$}{Q}-Residuals}
 
 \begin{table}[t]
 \centering
@@ -338,7 +342,7 @@ Scale-normalized Gray--Bryant--Greenhill $Q$-residuals echo this divergence by a
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{reviewer_upgrades_diagnostics.png}
+\includegraphics[width=0.82\textwidth]{reviewer_upgrades_diagnostics.png}
 \caption{DFB-CV validation, calibrated PMI-LexStat cognate excess ($\mathrm{SCR}_{\mathrm{core}}$ vs.\ $\mathrm{SCR}_{\mathrm{periph}}$), and Dress--Huson Equal-Angle NeighborNet planar split networks contrasting reticulate Eurasian grammar ($\rho_{\mathrm{retic}} = 45.75\%$) against tree-like radial LexStat cognate clusters ($\rho_{\mathrm{retic}} = 15.83\%$).}
 \label{fig:upgrades}
 \end{figure*}
@@ -446,25 +450,24 @@ Permutation tests against the 84-language Global Unrelated Null (1,000 permutati
 \section{Reproducibility and Integrity Digests}
 \label{app:repro}
 
-The accompanying anonymous code and data bundle provides a unified CLI (\texttt{python run\_all.py --verify-only} for offline attestation checks in under 10 seconds, and \texttt{--stage \{1,2,3,4,all\}} for end-to-end reproduction from cached CLDF files).
+The accompanying anonymous code and data bundle provides a unified CLI (\texttt{python run\_all.py -\mbox{-}verify-only} for offline attestation checks in under 10 seconds, and \texttt{-\mbox{-}stage \{1,2,3,4,all\}} for end-to-end reproduction from cached CLDF files).
 Table~\ref{tab:sha} records the canonical SHA-256 digests of all four committed JSON result ledgers.
 
-\begin{table}[h]
+\begin{table*}[t!]
 \centering
-\small
-\resizebox{\columnwidth}{!}{%
+\footnotesize
 \begin{tabular}{ll}
 \toprule
-\textbf{Result Ledger} & \textbf{SHA-256 Digest (prefix / full)} \\
+\textbf{Result Ledger} & \textbf{SHA-256 Digest (Full)} \\
 \midrule
 \texttt{altaic\_kinship\_results.json} & \texttt{37fdbaa67601552ed39491497928c895b9f656a845a90fa880484be38c01a4fb} \\
 \texttt{global\_sprachbund\_results.json} & \texttt{c17b85dc2cdbfe692e3e18adeb117684fcb202a785568deb91b3b28599882061} \\
 \texttt{reviewer\_upgrades\_results.json} & \texttt{db4542b6cd913ed3d55560a1ecbdbe61d5f0b7dbfd69ec6598bff11e10092ff1} \\
 \texttt{tightened\_benchmark\_results.json} & \texttt{e5ab1e4cee0906ad98d35252460944bf95a81b47349929f982280a13d4a2daf2} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Canonical SHA-256 digests of the four committed JSON result ledgers.}
 \label{tab:sha}
-\end{table}
+\end{table*}
 
 \end{document}
