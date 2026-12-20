@@ -58,6 +58,8 @@ flowchart TD
 ## Quickstart & Reproduction
 
 ```bash
+git clone https://github.com/VivienSweetbrier/altaic-kinship-benchmark.git
+cd altaic-kinship-benchmark
 pip install -r requirements.txt
 
 # 1. Fast integrity & algorithmic check against committed results (< 5s, offline)
@@ -102,6 +104,7 @@ If you use this benchmark, see [`CITATION.cff`](CITATION.cff) or cite:
   title   = {Bloodlines vs. Alliances: Testing the Altaic and Transeurasian Hypotheses Against Seven Confirmed World Sprachbunds},
   year    = {2026},
   version = {1.0.0},
+  url     = {https://github.com/VivienSweetbrier/altaic-kinship-benchmark},
   license = {MIT}
 }
 ```
